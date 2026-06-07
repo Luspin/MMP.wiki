@@ -1,49 +1,57 @@
 ### WSL (Windows Subsystem for Linux)
 
-> #### Reference Article
->
-> - [Basic commands for WSL](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
+### Guidance
 
-You can use the PowerShell commands below to prepare an Ubuntu environment in WSL.  
-This includes installing WSL itself, optionally removing any existing Ubuntu distribution, installing an Ubuntu LTS release, and setting it as the default WSL distribution.  
-Once launched, you will be prompted to create a new user account and password for the Ubuntu environment.  
+Use the PowerShell commands below to prepare an Ubuntu environment in WSL.  
+This includes installing WSL itself, adding an Ubuntu LTS release, and setting it as the default WSL distribution.  
+When Ubuntu is first launched, you will be prompted to create credentials for a Linux user.
 
 ```powershell
-# 1. Ensure WSL itself is installed:
+# Ensure WSL itself is installed:
 # - Installs WSL if missing;
 # - Enables required Windows features;
 # - Updates the WSL kernel if already installed.
 wsl --install --no-distribution
 
-# 1.1. If prompted, restart the PC:
-# Restart-Computer
+# If prompted, restart the PC at this point, then proceed.
 
-# 2. Install the latest available Ubuntu LTS release:
+# Install the latest available Ubuntu LTS release:
 wsl --list --online
 wsl --install --distribution Ubuntu
-# Passing in "Ubuntu" as the distribution name always points to the latest available LTS release.
 
-# 3. Explicitly set Ubuntu as the default WSL distribution:
-# (useful when multiple distros are installed)
+# Confirm the installed distribution name, then set "Ubuntu" as the default:
 wsl --list --verbose
 wsl --set-default Ubuntu
 
-# 4. Start the WSL distribution:
+# Start the WSL distribution:
 wsl --distribution Ubuntu
 ```
 
 ---
 
-### Optional
+### Optional Steps
 
-#### Remove the existing Ubuntu distribution from WSL
+Remove the existing Ubuntu distribution from WSL.  
+Useful if you want to start with a clean slate or if you accidentally installed the wrong Linux distribution.
 
-> #### WARNING
->
-> This permanently deletes **ALL** files and user data in the Ubuntu environment.
+> **Warning**  
+> These commands will permanently delete **ALL** files and user data in the Ubuntu environment.
 
 ```powershell
 wsl --shutdown
 wsl --list --verbose
 wsl --unregister Ubuntu
 ```
+
+---
+
+> **Reference Documentation**
+>
+> - [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
+> - [Basic commands for WSL](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
+
+---
+
+> **Next Article**
+>
+> - [Essential Packages](Essential%20Packages.md)
