@@ -8,35 +8,35 @@ sudo apt update -y
 # Updates package lists and upgrades all installed packages to their latest available versions.
 sudo apt full-upgrade -y
 
-# Baseline host packages categorized by Role:
+# Baseline packages categorized by Role:
 baselinePackages=(
   # Core Build Tools
   build-essential  # GCC, G++, make, libc headers.
-  cmake            # CMake project generator.
+  cmake            # CMake buildsystem generator.
   ninja-build      # Fast CMake build backend.
 
   # Autotools Build Support
-  autoconf         # Generates configure scripts.
+  autoconf         # Generates configuration scripts.
   automake         # Generates portable Makefiles.
-  libtool          # Portable library build support.
-  libtool-bin      # Provides the libtool executable.
+  libtool          # Portable library-building support services.
+  libtool-bin      # Provides the actual libtool executable.
   pkg-config       # Finds compiler/linker flags.
 
   # Build Script Dependencies
   gettext          # Localization and gettext tools.
   m4               # Macro processor for Autoconf.
-  perl             # Scripting used by build systems.
-  python3          # Python interpreter for scripts.
+  perl             # Perl 5 language interpreter used by build systems.
+  python3          # Python 3 language interpreter for scripts.
 
   # Source and File Utilities
   git              # Source control client.
-  wget             # Downloads source archives.
-  unzip            # Extracts zip archives.
-  patch            # Applies source patches.
+  wget             # Non-interactive network downloader.
+  unzip            # Extracts ZIP archives.
+  patch            # Applies a diff file to one or more original files.
   file             # Identifies binary formats.
 )
 
-# Installs all baseline host packages listed above.
+# Installs all the baseline packages listed above.
 sudo apt install -y "${baselinePackages[@]}"
 
 # Removes cached package files that are no longer needed.
@@ -58,6 +58,7 @@ Verify that the expected baseline commands are available:
 ```bash
 for cmd in gcc g++ make ninja libtoolize "${baselinePackages[@]}"; do
   case "$cmd" in build-essential|ninja-build|libtool-bin) continue ;; esac
+  # print COMMAND name followed by the filename that invokes it, or nothing if not found.
   printf '%-12s ' "$cmd"
   command -v "$cmd"
 done
@@ -69,6 +70,7 @@ done
   make         /usr/bin/make
   ninja        /usr/bin/ninja
   libtoolize   /usr/bin/libtoolize
+
   cmake        /usr/bin/cmake
   autoconf     /usr/bin/autoconf
   automake     /usr/bin/automake
@@ -90,4 +92,4 @@ done
 > [[WSL (Windows Subsystem for Linux)]]
 
 > **Next Article**  
-> TBD
+> [[Optional Packages]]
