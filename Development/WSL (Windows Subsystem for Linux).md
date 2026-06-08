@@ -52,6 +52,5 @@ wsl --unregister Ubuntu
 
 ---
 
-> **Next Article**
->
-> - [Essential Packages](Essential%20Packages.md)
+> **Next Article**  
+> [Essential Packages](Essential%20Packages.md)

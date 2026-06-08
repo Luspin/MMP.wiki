@@ -1,9 +1,5 @@
 ### Essential Packages
 
-> **Previous Article**
->
-> - [WSL (Windows Subsystem for Linux)](<WSL%20(Windows%20Subsystem%20for%20Linux).md>)
-
 After creating the Ubuntu environment in WSL, run these commands inside Ubuntu to prepare a baseline environment.
 
 ```bash
@@ -13,7 +9,7 @@ sudo apt update -y
 sudo apt full-upgrade -y
 
 # Baseline host packages categorized by Role:
-baseline_Packages=(
+baselinePackages=(
   # Core Build Tools
   build-essential  # GCC, G++, make, libc headers.
   cmake            # CMake project generator.
@@ -41,7 +37,7 @@ baseline_Packages=(
 )
 
 # Installs all baseline host packages listed above.
-sudo apt install -y "${baseline_Packages[@]}"
+sudo apt install -y "${baselinePackages[@]}"
 
 # Removes cached package files that are no longer needed.
 sudo apt autoclean -y
@@ -49,13 +45,14 @@ sudo apt autoclean -y
 sudo apt autoremove -y
 ```
 
-> #### Notes
->
+> **Notes**  
 > `libtool-bin` matters on Ubuntu.  
 > The `libtool` package alone does not provide the `libtool` executable.
 
 ---
 
-> **Next Article**
->
-> - TBD
+> **Previous Article**  
+> [[WSL (Windows Subsystem for Linux)]]
+
+> **Next Article**  
+> TBD
