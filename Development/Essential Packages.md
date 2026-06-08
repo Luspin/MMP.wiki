@@ -1,6 +1,6 @@
 ### Essential Packages
 
-After creating the Ubuntu environment in WSL, run these commands inside Ubuntu to prepare a baseline environment.
+Run these commands inside WSL Ubuntu to prepare a baseline environment.
 
 ```bash
 # Ensures you have the latest security patches and bug fixes before installing new software.
