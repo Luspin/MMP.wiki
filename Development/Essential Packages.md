@@ -51,6 +51,41 @@ sudo apt autoremove -y
 
 ---
 
+### Optional Steps
+
+Verify that the expected baseline commands are available:
+
+```bash
+for cmd in gcc g++ make ninja libtoolize "${baselinePackages[@]}"; do
+  case "$cmd" in build-essential|ninja-build|libtool-bin) continue ;; esac
+  printf '%-12s ' "$cmd"
+  command -v "$cmd"
+done
+```
+
+```bash
+  gcc          /usr/bin/gcc
+  g++          /usr/bin/g++
+  make         /usr/bin/make
+  ninja        /usr/bin/ninja
+  libtoolize   /usr/bin/libtoolize
+  cmake        /usr/bin/cmake
+  autoconf     /usr/bin/autoconf
+  automake     /usr/bin/automake
+  pkg-config   /usr/bin/pkg-config
+  gettext      /usr/bin/gettext
+  m4           /usr/bin/m4
+  perl         /usr/bin/perl
+  python3      /usr/bin/python3
+  git          /usr/bin/git
+  wget         /usr/bin/wget
+  unzip        /usr/bin/unzip
+  patch        /usr/bin/patch
+  file         /usr/bin/file
+```
+
+---
+
 > **Previous Article**  
 > [[WSL (Windows Subsystem for Linux)]]
 
