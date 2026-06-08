@@ -1,7 +1,5 @@
 ### WSL (Windows Subsystem for Linux)
 
-### Guidance
-
 Use the PowerShell commands below to prepare an Ubuntu environment in WSL.  
 This includes installing WSL itself, adding an Ubuntu LTS release, and setting it as the default WSL distribution.  
 When Ubuntu is first launched, you will be prompted to create credentials for a Linux user.
