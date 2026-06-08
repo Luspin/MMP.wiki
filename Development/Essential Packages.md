@@ -1,5 +1,3 @@
-### Essential Packages
-
 Run these commands inside WSL Ubuntu to prepare a baseline environment.
 
 ```bash

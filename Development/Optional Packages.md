@@ -1,5 +1,3 @@
-### Optional Packages
-
 Depending on the development needs of your project, you may need to install additional packages beyond the baseline set.
 
 #### Python 3
