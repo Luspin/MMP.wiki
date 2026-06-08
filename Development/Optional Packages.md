@@ -1,6 +1,6 @@
 Depending on the development needs of your project, you may need to install additional packages beyond the baseline set.
 
-#### Python 3
+### Python
 
 The `python3` package from `apt` ships without `pip` and `venv` on default Ubuntu/WSL installations, so you have to install them explicitly.
 

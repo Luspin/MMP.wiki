@@ -30,10 +30,9 @@ wsl --distribution Ubuntu
 Remove the existing Ubuntu distribution from WSL.  
 Useful if you want to start with a clean slate or if you accidentally installed the wrong Linux distribution.
 
-> **Warning**  
-> These commands will permanently delete **ALL** files and user data in the Ubuntu environment.
-
 ```powershell
+# WARNING
+# These commands will permanently delete ALL files and user data in the Ubuntu environment.
 wsl --shutdown
 wsl --list --verbose
 wsl --unregister Ubuntu
