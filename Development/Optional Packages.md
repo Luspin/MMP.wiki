@@ -65,7 +65,7 @@ venv: /usr/lib/python3.14/venv/__init__.py
 [Ghidra](https://github.com/NationalSecurityAgency/ghidra) is a free and open-source reverse-engineering tool developed by the NSA.  
 It provides disassembly, decompilation, debugging, and analysis features for many architectures and file formats, and can be extended with custom plugins and scripts.
 
-> ℹ️ **Information**  
+> [!NOTE]  
 > The instructions below are specifically meant for the installation of the latest Ghidra release, which as of the time of writing is **12.1**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
@@ -114,7 +114,7 @@ export GHIDRA_HOME="$ghidraHome"
 printf '\nexport GHIDRA_HOME=%q\n' "$GHIDRA_HOME" >> "$HOME/.bashrc"
 ```
 
-> ℹ️ **Information**  
+> [!NOTE]  
 > The GitHub API allows unauthenticated requests, but repeated requests may hit IP-based rate limits:  
 > [Rate limits for the REST API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
@@ -132,7 +132,7 @@ Alternatively, if you want native CPython scripting support:
 "$GHIDRA_HOME/support/pyghidraRun"
 ```
 
-> ℹ️ **Information**  
+> [!TIP]  
 > Run either `ghidraRun` or `pyghidraRun`; it is **not necessary** to launch both.
 
 ---
@@ -142,7 +142,7 @@ Alternatively, if you want native CPython scripting support:
 [Ghidra MCP Server](https://github.com/bethington/ghidra-mcp) adds MCP tooling for AI-assisted reverse engineering workflows in Ghidra.  
 This is a very active project, so please refer to the official GitHub repository for the latest installation instructions.
 
-> ℹ️ **Information**  
+> [!NOTE]  
 > The instructions below are specifically meant for the installation of the latest Ghidra MCP Server release, which as of the time of writing is **5.13.1**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
@@ -190,7 +190,7 @@ PYTHON
 .venv/bin/python -m tools.setup deploy --ghidra-path "$GHIDRA_HOME"
 ```
 
-> ℹ️ **Information**  
+> [!TIP]
 > Modern Ubuntu marks `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.
 > Install Python packages inside `.venv` instead; it is isolated from `apt`-managed packages and allows `pip` to work normally.
 
@@ -200,7 +200,7 @@ PYTHON
 
 [OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) is a Python wrapper around a Java CLI that extracts structured data from PDFs (text, tables, layout, etc.).
 
-> ℹ️ **Information**  
+> [!NOTE]  
 > The instructions below are specifically meant for the installation of the latest OpenDataLoader PDF release, which as of the time of writing is **2.4.7**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 

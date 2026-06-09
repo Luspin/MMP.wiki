@@ -45,7 +45,7 @@ sudo apt autoclean --assume-yes
 sudo apt autoremove --assume-yes
 ```
 
-> ℹ️ **Information**  
+> [!NOTE]  
 > `libtool-bin` is required on Ubuntu; `libtool` alone does not provide the `libtool` executable.
 
 ---
