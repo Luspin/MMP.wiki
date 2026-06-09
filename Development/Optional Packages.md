@@ -2,20 +2,22 @@ Depending on the development needs of your project, you may need to install addi
 
 ### Python
 
-The `python3` package from `apt` ships without `pip` and `venv` on default Ubuntu/WSL installations, so you have to install them explicitly.
+The `python3` package from `apt` ships without `pip` and `venv` on default WSL Ubuntu installations, so install them explicitly if you plan to use Python packages or Python-based tools.
 
 ```bash
-sudo apt update -y
+# Update package lists, if necessary:
+sudo apt update --assume-yes
 
-# Installs `pip` and `venv` support for Python:
-sudo apt install -y \
+# Install `pip` and `venv` support for Python:
+sudo apt install --assume-yes \
   python3-pip \
   python3-venv \
   python3-full \
   pipx
 
-# Makes pipx-installed tools available under PATH.
-# Warning: A new shell may be required for PATH changes to fully apply.
+# Make pipx-installed tools available under PATH.
+# WARNING
+# A new shell may be required for PATH changes to fully apply.
 pipx ensurepath
 hash -r
 ```
@@ -27,22 +29,211 @@ hash -r
 Validate the installation of the `python3`, `pip`, `pipx`, and `venv` packages:
 
 ```bash
-/usr/bin/python3 -c 'import ssl, sys; print(sys.version); print("ssl:", ssl.OPENSSL_VERSION)'
-/usr/bin/python3 -m pip --version
-command -v pipx && pipx --version
-/usr/bin/python3 -c 'import venv; print("venv:", venv.__file__)'
+/usr/bin/python3 <<'PYTHON'
+import ssl
+import sys
+
+print(sys.version)
+print("ssl:", ssl.OPENSSL_VERSION)
+PYTHON
+
+pip3 --version
+pipx --version
+
+/usr/bin/python3 <<'PYTHON'
+import venv
+
+print("venv:", venv.__file__)
+PYTHON
 ```
 
-You should see a recent Python version string, an OpenSSL version string, and working `pip`, `pipx`, and `venv` commands.
+You should see a recent Python version string, an OpenSSL version string, and working `pip`, `pipx`, and `venv` commands.  
+Exact version numbers will vary by date and Ubuntu release.
 
 ```bash
-# Exact versions will vary by date and Ubuntu release:
 3.14.4 (main, Apr  8 2026, 04:02:31) [GCC 15.2.0]
 ssl: OpenSSL 3.5.5 27 Jan 2026
 pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)
-/usr/bin/pipx
 1.8.0
 venv: /usr/lib/python3.14/venv/__init__.py
+```
+
+---
+
+### Ghidra
+
+[Ghidra](https://github.com/NationalSecurityAgency/ghidra) is a free and open-source reverse-engineering tool developed by the NSA.  
+It provides disassembly, decompilation, debugging, and analysis features for many architectures and file formats, and can be extended with custom plugins and scripts.
+
+> **Warning**  
+> The instructions below are specifically meant for the installation of the latest Ghidra release, which as of the time of writing is **12.1**.  
+> If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
+
+```bash
+# Update package lists, if necessary:
+sudo apt update --assume-yes
+
+# Install the minimum JDK version required by Ghidra 12.1:
+sudo apt install --assume-yes \
+  openjdk-21-jdk
+
+# Download release metadata quietly to `stdout`, then extract the first matching ZIP URL:
+latestReleaseUrl="$(
+  wget \
+    --quiet \
+    --output-document=- \
+    https://api.github.com/repos/NationalSecurityAgency/ghidra/releases/latest \
+  | grep \
+    --max-count=1 \
+    --only-matching \
+    'https://[^"]*ghidra_[^"]*_PUBLIC_[^"]*\.zip'
+)"
+
+# Derive the archive and directory names from the release URL:
+# 1. Strips everything up to the last '/'
+archiveName="${latestReleaseUrl##*/}"
+# 2. Removes trailing date and .zip.
+directoryName="${archiveName%_????????.zip}"
+
+# Download and extract the Ghidra archive into `~/opt`:
+installRoot="$HOME/opt"
+mkdir --parents "$installRoot"
+rm --force "/tmp/$archiveName"
+wget \
+  --output-document="/tmp/$archiveName" \
+  "$latestReleaseUrl"
+
+# `unzip` uses short flags here:
+# `-n` avoids overwrites;
+# `-d` sets the destination.
+unzip -n -d "$installRoot" "/tmp/$archiveName"
+
+# Save the install path for this shell session and future Bash sessions:
+ghidraHome="$installRoot/$directoryName"
+export GHIDRA_HOME="$ghidraHome"
+printf '\nexport GHIDRA_HOME=%q\n' "$GHIDRA_HOME" >> "$HOME/.bashrc"
+```
+
+> **Note**  
+> The GitHub API allows unauthenticated requests, but repeated requests may hit IP-based rate limits:  
+> [Rate limits for the REST API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
+
+#### Further Reading
+
+To launch Ghidra with the standard UI, run:
+
+```bash
+"$GHIDRA_HOME/ghidraRun"
+```
+
+Alternatively, if you want native CPython scripting support:
+
+```bash
+"$GHIDRA_HOME/support/pyghidraRun"
+```
+
+> **Note**  
+> Run either `ghidraRun` or `pyghidraRun`; it is **not necessary** to launch both.
+
+---
+
+### Ghidra MCP Server
+
+[Ghidra MCP Server](https://github.com/bethington/ghidra-mcp) adds MCP tooling for AI-assisted reverse engineering workflows in Ghidra.  
+This is a very active project, so please refer to the official GitHub repository for the latest installation instructions.
+
+Run these commands **after** installing both **Python** tooling and **Ghidra**:
+
+```bash
+# Update package lists, if necessary:
+sudo apt update --assume-yes
+
+# Install prerequisites for Ghidra MCP Server:
+sudo apt install --assume-yes \
+  curl \
+  ddd \
+  jq \
+  maven
+
+# Clone the Ghidra MCP Server repository:
+mkdir --parents "$HOME/src"
+git clone \
+  --depth=1 \
+  --single-branch \
+  https://github.com/bethington/ghidra-mcp.git \
+  "$HOME/src/ghidra-mcp"
+
+cd "$HOME/src/ghidra-mcp"
+
+# Create an isolated Python environment for Ghidra MCP Server dependencies:
+/usr/bin/python3 <<'PYTHON'
+import venv
+
+venv.create(".venv", with_pip=True)
+PYTHON
+
+.venv/bin/pip install --upgrade \
+  pip \
+  setuptools \
+  wheel
+
+# Validate prerequisites, build the plugin, and deploy it into Ghidra:
+# 1. Environment Preflight:
+.venv/bin/python -m tools.setup preflight --ghidra-path "$GHIDRA_HOME"
+# 2. Build and deploy to Ghidra:
+.venv/bin/python -m tools.setup ensure-prereqs --ghidra-path "$GHIDRA_HOME"
+.venv/bin/python -m tools.setup build
+.venv/bin/python -m tools.setup deploy --ghidra-path "$GHIDRA_HOME"
+```
+
+> **Note**  
+> Modern Ubuntu marks `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.
+> Install Python packages inside `.venv` instead; it is isolated from `apt`-managed packages and allows `pip` to work normally.
+
+---
+
+### Open Data Loader
+
+[OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) is a Python wrapper around a Java CLI that extracts structured data from PDFs (text, tables, layout, etc.).
+
+Run these commands **after** installing **Python** tooling:
+
+```bash
+# Update package lists, if necessary:
+sudo apt update --assume-yes
+
+# Install a working Java runtime:
+sudo apt install --assume-yes \
+  default-jre
+
+mkdir --parents "$HOME/.venvs"
+
+/usr/bin/python3 <<'PYTHON'
+from pathlib import Path
+import venv
+
+venv.create(Path.home() / ".venvs" / "OpenDataLoader", with_pip=True)
+PYTHON
+
+"$HOME/.venvs/OpenDataLoader/bin/pip" install --upgrade \
+  pip \
+  setuptools \
+  wheel \
+  opendataloader-pdf
+
+"$HOME/.venvs/OpenDataLoader/bin/pip" show opendataloader-pdf
+```
+
+---
+
+### Open Data Loader Validation
+
+Run a quick smoke test that downloads no models; it only verifies the wrapper and bundled JAR execution:
+
+```bash
+"$HOME/.venvs/OpenDataLoader/bin/python" \
+  -m opendataloader_pdf --help \
+  | head --lines=20
 ```
 
 ---

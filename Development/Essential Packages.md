@@ -1,16 +1,17 @@
 Run these commands inside WSL Ubuntu to prepare a baseline environment.
 
 ```bash
-# Ensures you have the latest security patches and bug fixes before installing new software.
-sudo apt update -y
-# Updates package lists and upgrades all installed packages to their latest available versions.
-sudo apt full-upgrade -y
+# Update package lists, if necessary:
+sudo apt update --assume-yes
 
-# Baseline packages categorized by Role:
+# Upgrade installed packages to their latest available versions:
+sudo apt full-upgrade --assume-yes
+
+# Baseline packages, loosely grouped by Roles:
 baselinePackages=(
   # Core Build Tools
   build-essential  # GCC, G++, make, libc headers.
-  cmake            # CMake buildsystem generator.
+  cmake            # CMake build system generator.
   ninja-build      # Fast CMake build backend.
 
   # Autotools Build Support
@@ -23,7 +24,7 @@ baselinePackages=(
   # Build Script Dependencies
   gettext          # Localization and gettext tools.
   m4               # Macro processor for Autoconf.
-  perl             # Perl 5 language interpreter used by build systems.
+  perl             # Perl 5 interpreter used by build systems.
   python3          # Python 3 language interpreter for scripts.
 
   # Source and File Utilities
@@ -34,18 +35,18 @@ baselinePackages=(
   file             # Identifies binary formats.
 )
 
-# Installs all the baseline packages listed above.
-sudo apt install -y "${baselinePackages[@]}"
+# Install the `baselinePackages` listed above:
+sudo apt install --assume-yes \
+  "${baselinePackages[@]}"
 
-# Removes cached package files that are no longer needed.
-sudo apt autoclean -y
-# Removes dependency packages that are no longer required.
-sudo apt autoremove -y
+# Remove cached package files that are no longer required:
+sudo apt autoclean --assume-yes
+# Remove dependency packages that are no longer required:
+sudo apt autoremove --assume-yes
 ```
 
-> **Notes**  
-> `libtool-bin` matters on Ubuntu.  
-> The `libtool` package alone does not provide the `libtool` executable.
+> **Note**  
+> `libtool-bin` is required on Ubuntu; `libtool` alone does not provide the `libtool` executable.
 
 ---
 
@@ -54,34 +55,54 @@ sudo apt autoremove -y
 Verify that the expected baseline commands are available:
 
 ```bash
-for cmd in gcc g++ make ninja libtoolize "${baselinePackages[@]}"; do
-  case "$cmd" in build-essential|ninja-build|libtool-bin) continue ;; esac
-  # print COMMAND name followed by the filename that invokes it, or nothing if not found.
-  printf '%-12s ' "$cmd"
-  command -v "$cmd"
+expectedCommands=(
+  gcc
+  g++
+  make
+  ninja
+  cmake
+  autoconf
+  automake
+  libtool
+  libtoolize
+  pkg-config
+  gettext
+  m4
+  perl
+  python3
+  git
+  wget
+  unzip
+  patch
+  file
+)
+
+for commandName in "${expectedCommands[@]}"; do
+  printf '%-12s ' "$commandName"
+  command -v "$commandName"
 done
 ```
 
 ```bash
-  gcc          /usr/bin/gcc
-  g++          /usr/bin/g++
-  make         /usr/bin/make
-  ninja        /usr/bin/ninja
-  libtoolize   /usr/bin/libtoolize
-
-  cmake        /usr/bin/cmake
-  autoconf     /usr/bin/autoconf
-  automake     /usr/bin/automake
-  pkg-config   /usr/bin/pkg-config
-  gettext      /usr/bin/gettext
-  m4           /usr/bin/m4
-  perl         /usr/bin/perl
-  python3      /usr/bin/python3
-  git          /usr/bin/git
-  wget         /usr/bin/wget
-  unzip        /usr/bin/unzip
-  patch        /usr/bin/patch
-  file         /usr/bin/file
+gcc          /usr/bin/gcc
+g++          /usr/bin/g++
+make         /usr/bin/make
+ninja        /usr/bin/ninja
+cmake        /usr/bin/cmake
+autoconf     /usr/bin/autoconf
+automake     /usr/bin/automake
+libtool      /usr/bin/libtool
+libtoolize   /usr/bin/libtoolize
+pkg-config   /usr/bin/pkg-config
+gettext      /usr/bin/gettext
+m4           /usr/bin/m4
+perl         /usr/bin/perl
+python3      /usr/bin/python3
+git          /usr/bin/git
+wget         /usr/bin/wget
+unzip        /usr/bin/unzip
+patch        /usr/bin/patch
+file         /usr/bin/file
 ```
 
 ---
