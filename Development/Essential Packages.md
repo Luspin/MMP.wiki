@@ -45,7 +45,7 @@ sudo apt autoclean --assume-yes
 sudo apt autoremove --assume-yes
 ```
 
-> **Note**  
+> ℹ️ **Information**  
 > `libtool-bin` is required on Ubuntu; `libtool` alone does not provide the `libtool` executable.
 
 ---
@@ -84,25 +84,25 @@ done
 ```
 
 ```bash
-gcc          /usr/bin/gcc
-g++          /usr/bin/g++
-make         /usr/bin/make
-ninja        /usr/bin/ninja
-cmake        /usr/bin/cmake
-autoconf     /usr/bin/autoconf
-automake     /usr/bin/automake
-libtool      /usr/bin/libtool
-libtoolize   /usr/bin/libtoolize
-pkg-config   /usr/bin/pkg-config
-gettext      /usr/bin/gettext
-m4           /usr/bin/m4
-perl         /usr/bin/perl
-python3      /usr/bin/python3
-git          /usr/bin/git
-wget         /usr/bin/wget
-unzip        /usr/bin/unzip
-patch        /usr/bin/patch
-file         /usr/bin/file
+  gcc          /usr/bin/gcc
+  g++          /usr/bin/g++
+  make         /usr/bin/make
+  ninja        /usr/bin/ninja
+  cmake        /usr/bin/cmake
+  autoconf     /usr/bin/autoconf
+  automake     /usr/bin/automake
+  libtool      /usr/bin/libtool
+  libtoolize   /usr/bin/libtoolize
+  pkg-config   /usr/bin/pkg-config
+  gettext      /usr/bin/gettext
+  m4           /usr/bin/m4
+  perl         /usr/bin/perl
+  python3      /usr/bin/python3
+  git          /usr/bin/git
+  wget         /usr/bin/wget
+  unzip        /usr/bin/unzip
+  patch        /usr/bin/patch
+  file         /usr/bin/file
 ```
 
 ---
