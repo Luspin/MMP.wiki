@@ -196,7 +196,7 @@ PYTHON
 
 ---
 
-### Open Data Loader
+### OpenDataLoader PDF
 
 [OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) is a Python wrapper around a Java CLI that extracts structured data from PDFs (text, tables, layout, etc.).
 
