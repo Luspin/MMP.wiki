@@ -118,7 +118,7 @@ printf '\nexport GHIDRA_HOME=%q\n' "$GHIDRA_HOME" >> "$HOME/.bashrc"
 > The GitHub API allows unauthenticated requests, but repeated requests may hit IP-based rate limits:  
 > [Rate limits for the REST API](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 
-#### Further Reading
+### Optional Steps
 
 To launch Ghidra with the standard UI, run:
 
@@ -132,7 +132,7 @@ Alternatively, if you want native CPython scripting support:
 "$GHIDRA_HOME/support/pyghidraRun"
 ```
 
-> **Note**  
+> ℹ️ **Information**  
 > Run either `ghidraRun` or `pyghidraRun`; it is **not necessary** to launch both.
 
 ---
@@ -200,6 +200,10 @@ PYTHON
 
 [OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) is a Python wrapper around a Java CLI that extracts structured data from PDFs (text, tables, layout, etc.).
 
+> ℹ️ **Information**  
+> The instructions below are specifically meant for the installation of the latest OpenDataLoader PDF release, which as of the time of writing is **2.4.7**.  
+> If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
+
 Run these commands **after** installing **Python** tooling:
 
 ```bash
@@ -230,7 +234,7 @@ PYTHON
 
 ---
 
-### Open Data Loader Validation
+### Optional Steps
 
 Run a quick smoke test that downloads no models; it only verifies the wrapper and bundled JAR execution:
 
