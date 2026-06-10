@@ -132,7 +132,7 @@ Alternatively, if you want native CPython scripting support:
 "$GHIDRA_HOME/support/pyghidraRun"
 ```
 
-> [!TIP]  
+> [!IMPORTANT]  
 > Run either `ghidraRun` or `pyghidraRun`; it is **not necessary** to launch both.
 
 ---
@@ -190,9 +190,9 @@ PYTHON
 .venv/bin/python -m tools.setup deploy --ghidra-path "$GHIDRA_HOME"
 ```
 
-> [!TIP]
+> [!NOTE]  
 > Modern Ubuntu marks `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.
-> Install Python packages inside `.venv` instead; it is isolated from `apt`-managed packages and allows `pip` to work normally.
+> For this reason, we install Python packages inside `.venv` instead; as it is isolated from `apt`-managed packages and allows `pip` to work normally.
 
 ---
 
