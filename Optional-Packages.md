@@ -2,7 +2,7 @@ Depending on the development needs of your project, you may need to install addi
 
 ### Python
 
-The `python3` package from `apt` ships without `pip` and `venv` on default WSL Ubuntu installations, so install them explicitly if you plan to use Python packages or Python-based tools.
+The `python3` package from `apt` ships without `pip` or `venv` on default WSL Ubuntu installations, so they need to be explicitly installed if you plan to use Python packages or Python-based tools.
 
 ```bash
 # Update package lists, if necessary:
@@ -146,7 +146,7 @@ This is a very active project, so please refer to the official GitHub repository
 > The instructions below are specifically meant for the installation of the latest Ghidra MCP Server release, which as of the time of writing is **5.13.1**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
-Run these commands **after** installing both **Python** tooling and **Ghidra**:
+Run these commands **after** installing both the **Python** tooling and **Ghidra**:
 
 ```bash
 # Update package lists, if necessary:
@@ -191,7 +191,7 @@ PYTHON
 ```
 
 > [!NOTE]  
-> Modern Ubuntu marks `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.
+> Modern Ubuntu marks `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.  
 > For this reason, we install Python packages inside `.venv` instead; as it is isolated from `apt`-managed packages and allows `pip` to work normally.
 
 ---
@@ -204,7 +204,7 @@ PYTHON
 > The instructions below are specifically meant for the installation of the latest OpenDataLoader PDF release, which as of the time of writing is **2.4.7**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
-Run these commands **after** installing **Python** tooling:
+Run these commands **after** installing the **Python** tooling:
 
 ```bash
 # Update package lists, if necessary:
@@ -236,7 +236,7 @@ PYTHON
 
 ### Optional Steps
 
-Run a quick smoke test that downloads no models; it only verifies the wrapper and bundled JAR execution:
+Run a quick smoke test that only verifies the wrapper and bundled JAR execution:
 
 ```bash
 "$HOME/.venvs/OpenDataLoader/bin/python" \
