@@ -10,29 +10,30 @@ sudo apt full-upgrade --assume-yes
 # Baseline packages, loosely grouped by Roles:
 baselinePackages=(
   # Core Build Tools
-  build-essential  # GCC, G++, make, libc headers.
-  cmake            # CMake build system generator.
-  ninja-build      # Fast CMake build backend.
+  build-essential  # Provides GCC, G++, make, and libc headers.
+  cmake            # Provides the CMake build system generator.
+  ninja-build      # Provides a fast CMake build backend.
 
   # Autotools Build Support
-  autoconf         # Generates configuration scripts.
-  automake         # Generates portable Makefiles.
-  libtool          # Portable library-building support services.
-  libtool-bin      # Provides the actual libtool executable.
-  pkg-config       # Finds compiler/linker flags.
+  autoconf         # Provides configuration script generation.
+  automake         # Provides portable Makefile generation.
+  libtool          # Provides portable library-building support services.
+  libtool-bin      # Provides the libtool executable.
+  pkg-config       # Provides compiler and linker flag discovery.
 
   # Build Script Dependencies
-  gettext          # Localization and gettext tools.
-  m4               # Macro processor for Autoconf.
-  perl             # Perl 5 interpreter used by build systems.
-  python3          # Python 3 language interpreter for scripts.
+  gettext          # Provides localization and gettext tools.
+  m4               # Provides the Autoconf macro processor.
+  perl             # Provides the Perl 5 interpreter for build systems.
+  python3          # Provides the Python 3 interpreter for scripts.
 
   # Source and File Utilities
-  git              # Source control client.
-  wget             # Non-interactive network downloader.
-  unzip            # Extracts ZIP archives.
-  patch            # Applies a diff file to one or more original files.
-  file             # Identifies binary formats.
+  git              # Provides a source control client.
+  wget             # Provides a non-interactive network downloader.
+  sshpass          # Provides non-interactive SSH password authentication.
+  unzip            # Provides ZIP archive extraction.
+  patch            # Provides diff patch application.
+  file             # Provides file type identification.
 )
 
 # Install the `baselinePackages` listed above:
@@ -72,6 +73,7 @@ expectedCommands=(
   python3
   git
   wget
+  sshpass
   unzip
   patch
   file
@@ -100,6 +102,7 @@ done
   python3      /usr/bin/python3
   git          /usr/bin/git
   wget         /usr/bin/wget
+  sshpass      /usr/bin/sshpass
   unzip        /usr/bin/unzip
   patch        /usr/bin/patch
   file         /usr/bin/file
