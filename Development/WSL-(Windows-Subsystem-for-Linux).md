@@ -14,8 +14,9 @@ wsl --install --no-distribution
 # If prompted, restart the PC at this point.
 
 # Install the latest Ubuntu LTS release:
-wsl --list --online
 wsl --install --distribution Ubuntu
+
+# Once the user credentials are set up, you can exit the WSL terminal and return to PowerShell.
 
 # Confirm the installed distribution name, then set e.g. "Ubuntu" as the default distro for WSL:
 wsl --list --verbose

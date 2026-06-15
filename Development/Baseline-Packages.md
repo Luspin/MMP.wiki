@@ -28,12 +28,12 @@ baselinePackages=(
   python3          # Provides the Python 3 interpreter for scripts.
 
   # Source and File Utilities
+  file             # Provides file type identification.
   git              # Provides a source control client.
-  wget             # Provides a non-interactive network downloader.
+  patch            # Provides diff patch application.
   sshpass          # Provides non-interactive SSH password authentication.
   unzip            # Provides ZIP archive extraction.
-  patch            # Provides diff patch application.
-  file             # Provides file type identification.
+  wget             # Provides a non-interactive network downloader.
 )
 
 # Install the `baselinePackages` listed above:
@@ -71,12 +71,12 @@ expectedCommands=(
   m4
   perl
   python3
+  file
   git
-  wget
+  patch
   sshpass
   unzip
-  patch
-  file
+  wget
 )
 
 for commandName in "${expectedCommands[@]}"; do
@@ -100,12 +100,12 @@ done
   m4           /usr/bin/m4
   perl         /usr/bin/perl
   python3      /usr/bin/python3
+  file         /usr/bin/file
   git          /usr/bin/git
-  wget         /usr/bin/wget
+  patch        /usr/bin/patch
   sshpass      /usr/bin/sshpass
   unzip        /usr/bin/unzip
-  patch        /usr/bin/patch
-  file         /usr/bin/file
+  wget         /usr/bin/wget
 ```
 
 ---
