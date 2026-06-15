@@ -2,6 +2,6 @@
 
 - [[Home]]
 - Development
-	- [[Development/WSL (Windows Subsystem for Linux)]]
-	- [[Development/Essential Packages]]
+	- [[WSL (Windows Subsystem for Linux)]]
+	- [[Essential Packages]]
 	- [[Development/Optional Packages]]
