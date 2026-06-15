@@ -20,7 +20,7 @@ wsl --install --distribution Ubuntu
 
 # Confirm the installed distribution name, then set e.g. "Ubuntu" as the default distro for WSL:
 wsl --list --verbose
-wsl --set-default Ubuntu
+wsl --set-default Ubuntu # or whichever $distroName you choose
 
 # Start the e.g. "Ubuntu" distribution:
 wsl --distribution Ubuntu
@@ -38,7 +38,7 @@ If you want to start from a clean slate, or accidentally installed the wrong Lin
 ```powershell
 wsl --shutdown
 wsl --list --verbose
-wsl --unregister Ubuntu # or $distroName
+wsl --unregister Ubuntu # or whichever $distroName you choose
 ```
 
 ---
