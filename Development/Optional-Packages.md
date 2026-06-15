@@ -247,7 +247,7 @@ Run a quick smoke test that only verifies the wrapper and bundled JAR execution:
 ---
 
 > **Previous Article**  
-> [[Essential Packages]]
+> [[Baseline Packages]]
 
 > **Next Article**  
 > TBD

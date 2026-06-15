@@ -49,4 +49,4 @@ wsl --unregister $distroName
 ---
 
 > **Next Article**  
-> [[Essential Packages]]
+> [[Baseline Packages]]

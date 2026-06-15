@@ -5,5 +5,5 @@
 #### Development
 
 - [[WSL (Windows Subsystem for Linux)]]
-- [[Essential Packages]]
+- [[Baseline Packages]]
 - [[Optional Packages]]
