@@ -1,9 +1,9 @@
 Use the PowerShell commands below to provision an Ubuntu-based environment in WSL.
-  
+
 These steps include the installation of WSL itself, downloading the latest Ubuntu LTS release, and setting it as the default WSL distribution.
 
-> [!TIP]
-When Ubuntu is first launched, you will be prompted to create credentials for a Linux user.
+> [!TIP]  
+> When Ubuntu is first launched, you will be prompted to create credentials for a Linux user.
 
 ```powershell
 # 1. Installs WSL, if missing;
@@ -30,15 +30,15 @@ wsl --distribution Ubuntu
 
 ### Optional Steps
 
-If you want to start from a clean slate, or accidentally installed the wrong Linux distribution, then you can optionally remove any existing distro from WSL. 
+If you want to start from a clean slate, or accidentally installed the wrong Linux distribution, then you can optionally remove any existing distro from WSL.
 
-> [!CAUTION]
-> These commands will **permanently delete **ALL files and user data** for the Linux environment.
+> [!CAUTION]  
+> These commands will **permanently delete ALL files and user data** for the Linux environment.
 
 ```powershell
 wsl --shutdown
 wsl --list --verbose
-wsl --unregister $distroName
+wsl --unregister Ubuntu # or $distroName
 ```
 
 ---
