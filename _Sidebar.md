@@ -7,3 +7,6 @@
 - [[WSL (Windows Subsystem for Linux)]]
 - [[Baseline Packages]]
 - [[Optional Packages]]
+- [[Toolchain Setup]]
+- [[Hello World]]
+- [[Deployment and Testing]]
