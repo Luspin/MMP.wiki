@@ -36,7 +36,7 @@ baselinePackages=(
   wget             # Provides a non-interactive network downloader.
 )
 
-# Install the `baselinePackages` listed above:
+# Install the 'baselinePackages' listed above:
 sudo apt install --assume-yes \
   "${baselinePackages[@]}"
 

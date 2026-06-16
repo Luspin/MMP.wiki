@@ -8,7 +8,7 @@ The `python3` package from `apt` ships without `pip` or `venv` on default WSL Ub
 # Update package lists, if necessary:
 sudo apt update --assume-yes
 
-# Install `pip` and `venv` support for Python:
+# Install 'pip' and 'venv' support for Python:
 sudo apt install --assume-yes \
   python3-pip \
   python3-venv \
@@ -77,7 +77,7 @@ sudo apt update --assume-yes
 sudo apt install --assume-yes \
   openjdk-21-jdk
 
-# Download release metadata quietly to `stdout`, then extract the first matching ZIP URL:
+# Download release metadata quietly to 'stdout', then extract the first matching ZIP URL:
 latestReleaseUrl="$(
   wget \
     --quiet \
@@ -95,7 +95,7 @@ archiveName="${latestReleaseUrl##*/}"
 # 2. Removes trailing date and .zip.
 directoryName="${archiveName%_????????.zip}"
 
-# Download and extract the Ghidra archive into `~/opt`:
+# Download and extract the Ghidra archive into '/opt':
 installRoot="$HOME/opt"
 mkdir --parents "$installRoot"
 rm --force "/tmp/$archiveName"
@@ -103,9 +103,9 @@ wget \
   --output-document="/tmp/$archiveName" \
   "$latestReleaseUrl"
 
-# `unzip` uses short flags here:
-# `-n` avoids overwrites;
-# `-d` sets the destination.
+# 'unzip' uses short flags here:
+# '-n' avoids overwrites;
+# '-d' sets the destination.
 unzip -n -d "$installRoot" "/tmp/$archiveName"
 
 # Save the install path for this shell session and future Bash sessions:
@@ -271,4 +271,4 @@ Run a quick smoke test that only verifies the wrapper and bundled JAR execution:
 > [[Baseline Packages]]
 
 > **Next Article**  
-> TBD
+> [[Toolchain Setup]]
