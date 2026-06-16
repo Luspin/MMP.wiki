@@ -51,4 +51,4 @@ You should see an ARM executable and `Machine: ARM` in the output.
 > [[Toolchain Setup]]
 
 > **Next Article**  
-> TBD
+> [[Deployment and Testing]]
