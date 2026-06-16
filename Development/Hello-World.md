@@ -2,11 +2,11 @@ Finally, the time has come to build your first C program for the **Miyoo Mini Pl
 
 ```bash
 # Create a small project directory under '~/src' and navigate into it:
-mkdir --parents "$HOME/src/mmiyoo/hello-World"
-cd "$HOME/src/mmiyoo/hello-World"
+mkdir --parents "$HOME/src/mmiyoo/helloWorld"
+cd "$HOME/src/mmiyoo/helloWorld"
 
 # Write a simple C program:
-tee hello-World.c > /dev/null <<'C'
+tee helloWorld.c > /dev/null <<'C'
 #include <stdio.h>
 
 int main(void)
@@ -18,8 +18,8 @@ C
 
 # Build an ARM Linux executable for the Miyoo Mini Plus:
 arm-linux-gnueabihf-gcc \
-    -o hello-World \
-    hello-World.c
+    -o helloWorld \
+    helloWorld.c
 ```
 
 ---
@@ -29,17 +29,17 @@ arm-linux-gnueabihf-gcc \
 Verify that the compiled file targets ARM Linux rather than the WSL host machine:
 
 ```bash
-file hello-World
+file helloWorld
 
 arm-linux-gnueabihf-readelf \
     --file-header \
-    hello-World \
+    helloWorld \
     | grep \
         --extended-regexp \
         'Class:|Machine:'
 ```
 
-You should see an ARM executable and `Machine: ARM` in the output.
+You should see `Class: ELF32` and `Machine: ARM` in the output.
 
 > [!NOTE]  
 > The resulting binary is meant to run on the Miyoo Mini Plus device itself.  

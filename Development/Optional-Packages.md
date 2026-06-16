@@ -1,8 +1,8 @@
-Depending on the development needs of your project, you may need to install additional packages beyond the baseline set.
+Depending on the development needs of your project, you may need to install additional packages beyond the [[Baseline Packages]] set.
 
 ### Python
 
-The `python3` package from `apt` ships without `pip` or `venv` on default WSL Ubuntu installations, so they need to be explicitly installed if you plan to use Python packages or Python-based tools.
+The `python3` package from `apt` ships without `pip` or `venv` on modern Ubuntu installations, so they need to be explicitly installed if you plan to use Python packages or Python-based tools.
 
 ```bash
 # Update package lists, if necessary:
@@ -47,7 +47,7 @@ print("venv:", venv.__file__)
 PYTHON
 ```
 
-You should see a recent Python version string, an OpenSSL version string, and working `pip`, `pipx`, and `venv` commands.  
+You should see a recent **Python** version string, an **OpenSSL** version string, and working `pip`, `pipx`, and `venv` commands.  
 Exact version numbers will vary by date and Ubuntu release.
 
 ```bash
@@ -186,9 +186,9 @@ git clone \
   --depth=1 \
   --single-branch \
   https://github.com/bethington/ghidra-mcp.git \
-  "$HOME/src/ghidra-mcp"
+  "$HOME/src/bethington/ghidra-mcp"
 
-cd "$HOME/src/ghidra-mcp"
+cd "$HOME/src/bethington/ghidra-mcp"
 
 # Create an isolated Python environment for Ghidra MCP Server dependencies:
 /usr/bin/python3 <<'PYTHON'
@@ -205,7 +205,7 @@ PYTHON
 # Validate prerequisites, build the plugin, and deploy it into Ghidra:
 # 1. Environment Preflight:
 .venv/bin/python -m tools.setup preflight --ghidra-path "$GHIDRA_HOME"
-# 2. Build and deploy to Ghidra:
+# 2. Build the plugin and deploy it into Ghidra:
 .venv/bin/python -m tools.setup ensure-prereqs --ghidra-path "$GHIDRA_HOME"
 .venv/bin/python -m tools.setup build
 .venv/bin/python -m tools.setup deploy --ghidra-path "$GHIDRA_HOME"
