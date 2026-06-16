@@ -10,3 +10,4 @@
 - [[Toolchain Setup]]
 - [[Hello World]]
 - [[Deployment and Testing]]
+- [[Kernel Development]]
