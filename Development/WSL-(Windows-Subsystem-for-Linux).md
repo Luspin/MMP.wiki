@@ -1,14 +1,12 @@
-Use the PowerShell commands below to provision an Ubuntu-based environment in WSL.
+Use the PowerShell commands below to provision an Ubuntu-based development environment in WSL.
 
-These steps include the installation of WSL itself, downloading the latest Ubuntu LTS release, and setting it as the default WSL distribution.
+The steps below cover the installation of WSL itself, downloading the latest Ubuntu LTS release, and setting it as the default WSL distribution.
 
 > [!TIP]  
 > When Ubuntu is first launched, you will be prompted to create credentials for a Linux user.
 
 ```powershell
-# 1. Installs WSL, if missing;
-# 2. Enables required Windows features;
-# 3. Updates the WSL kernel, if already installed.
+# Install WSL, if missing; enable required Windows features; and update existing the WSL kernel, if already installed.
 wsl --install --no-distribution
 
 # If prompted, restart the PC at this point.
@@ -23,7 +21,7 @@ wsl --list --verbose
 wsl --set-default Ubuntu # or whichever $distroName you choose
 
 # Start the e.g. "Ubuntu" distribution:
-wsl --distribution Ubuntu
+wsl --distribution Ubuntu # or whichever $distroName you choose
 ```
 
 ---
