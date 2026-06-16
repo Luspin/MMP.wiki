@@ -28,6 +28,7 @@ sudo mv "$temporaryDirectory/prebuilt" /opt/
 
 # Make the toolchain binaries available in the current shell session and future Bash sessions:
 export PATH="/opt/mmiyoo/bin:$PATH"
+printf '\nexport PATH="/opt/mmiyoo/bin:$PATH"\n' >> "$HOME/.bashrc"
 
 # Clean up the TEMP directory:
 rm \
