@@ -1,13 +1,11 @@
-### Sections
+**[[Home]]**
 
-- [[Home]]
+**Provisioning Steps**
 
-#### Development
-
-- [[WSL (Windows Subsystem for Linux)]]
-- [[Baseline Packages]]
-- [[Optional Packages]]
-- [[Toolchain Setup]]
-- [[Hello World]]
-- [[Deployment and Testing]]
-- [[Kernel Development]]
+1. [[WSL (Windows Subsystem for Linux)]]
+2. [[Baseline Packages]]
+3. [[Optional Packages]]
+4. [[Toolchain Setup]]
+5. [[Hello World]]
+6. [[Deployment and Testing]]
+7. [[Kernel Development]]
