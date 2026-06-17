@@ -4,7 +4,7 @@ Run these commands inside WSL Ubuntu to prepare a baseline environment.
 # Update package lists, if necessary:
 sudo apt update --assume-yes
 
-# Upgrade installed packages to their latest available versions:
+# Upgrade installed packages to their latest available versions, if necessary:
 sudo apt full-upgrade --assume-yes
 
 # Baseline Packages
@@ -56,7 +56,7 @@ sudo apt autoremove --assume-yes
 Verify that the expected baseline commands are available:
 
 ```bash
-expectedCommands=(
+baselineCommands=(
   gcc
   g++
   make
@@ -79,7 +79,7 @@ expectedCommands=(
   wget
 )
 
-for commandName in "${expectedCommands[@]}"; do
+for commandName in "${baselineCommands[@]}"; do
   printf '%-12s ' "$commandName"
   command -v "$commandName"
 done
