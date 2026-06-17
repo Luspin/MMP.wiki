@@ -1,3 +1,5 @@
+# Kernel Development
+
 Use the commands below to build the **Miyoo Mini Plus** Linux kernel with the toolchain installed in [[Toolchain Setup]].
 
 ```bash
@@ -39,7 +41,7 @@ make \
 
 ---
 
-### Optional Steps
+## Optional Steps
 
 Verify that the kernel image was created:
 
@@ -62,6 +64,3 @@ You should see a U-Boot legacy ARM Linux kernel image in the output.
 
 > **Previous Article**  
 > [[Deployment and Testing]]
-
-> **Next Article**  
-> TBD
