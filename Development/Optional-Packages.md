@@ -15,9 +15,8 @@ sudo apt install --assume-yes \
   python3-full \
   pipx
 
-# Make pipx-installed tools available under PATH.
-# WARNING
-# A new shell may be required for PATH changes to fully apply.
+# Make pipx-installed tools available on PATH.
+# Open a new shell if PATH changes do not apply immediately.
 pipx ensurepath
 hash -r
 ```
@@ -62,11 +61,11 @@ venv: /usr/lib/python3.14/venv/__init__.py
 
 ### Ghidra
 
-[Ghidra](https://github.com/NationalSecurityAgency/ghidra) is a free and open-source reverse-engineering tool developed by the NSA.  
+[Ghidra](https://github.com/NationalSecurityAgency/ghidra) is a free, open-source reverse-engineering tool developed by the NSA.
 It provides disassembly, decompilation, debugging, and analysis features for many architectures and file formats, and can be extended with custom plugins and scripts.
 
 > [!NOTE]  
-> The instructions below are specifically meant for the installation of the latest Ghidra release, which as of the time of writing is **12.1**.  
+> These instructions target the latest Ghidra release at the time of writing: **12.1**.
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
 ```bash
@@ -95,7 +94,7 @@ archiveName="${latestReleaseUrl##*/}"
 # 2. Removes trailing date and .zip.
 directoryName="${archiveName%_????????.zip}"
 
-# Download and extract the Ghidra archive into '/opt':
+# Download and extract the Ghidra archive into '$HOME/opt':
 installRoot="$HOME/opt"
 mkdir --parents "$installRoot"
 rm --force "/tmp/$archiveName"
@@ -164,7 +163,7 @@ Alternatively, if you want native CPython scripting support:
 This is a very active project, so please refer to the official GitHub repository for the latest installation instructions.
 
 > [!NOTE]  
-> The instructions below are specifically meant for the installation of the latest Ghidra MCP Server release, which as of the time of writing is **5.13.1**.  
+> These instructions target the latest Ghidra MCP Server release at the time of writing: **5.13.1**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
 Run these commands **after** installing both the **Python** tooling and **Ghidra**:
@@ -213,7 +212,7 @@ PYTHON
 
 > [!NOTE]  
 > Modern Ubuntu marks `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.  
-> For this reason, we install Python packages inside `.venv` instead; as it is isolated from `apt`-managed packages and allows `pip` to work normally.
+> Install Python packages inside `.venv` instead; it is isolated from `apt`-managed packages and allows `pip` to work normally.
 
 ---
 
@@ -222,7 +221,7 @@ PYTHON
 [OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) is a Python wrapper around a Java CLI that extracts structured data from PDFs (text, tables, layout, etc.).
 
 > [!NOTE]  
-> The instructions below are specifically meant for the installation of the latest OpenDataLoader PDF release, which as of the time of writing is **2.4.7**.  
+> These instructions target the latest OpenDataLoader PDF release at the time of writing: **2.4.7**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
 Run these commands **after** installing the **Python** tooling:
