@@ -7,7 +7,7 @@ sudo apt update --assume-yes
 # Upgrade installed packages to their latest available versions:
 sudo apt full-upgrade --assume-yes
 
-# Baseline packages, loosely grouped by Roles:
+# Baseline Packages
 baselinePackages=(
   # Core Build Tools
   build-essential  # Provides GCC, G++, make, and libc headers.
