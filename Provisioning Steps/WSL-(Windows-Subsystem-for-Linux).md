@@ -1,15 +1,16 @@
 Use the PowerShell commands below to provision an Ubuntu-based development environment in WSL.
 
-> [!TIP]  
+> [!NOTE]  
 > When Ubuntu is first launched, you will be prompted to create credentials for a Linux user.
 
 ```powershell
-# Install WSL, if missing; enable required Windows features; and update the WSL kernel, if already installed.
+# Enable required Windows features and install WSL:
 wsl --install --no-distribution
 
 # If prompted, restart the PC at this point.
 
 # Install the latest Ubuntu LTS release:
+wsl --update
 wsl --install --distribution Ubuntu
 
 # Once the user credentials are set up, you can exit the WSL terminal and return to PowerShell.
@@ -39,11 +40,5 @@ wsl --unregister Ubuntu # replace "Ubuntu" if you chose a different distribution
 
 ---
 
-> **Reference Documentation**  
-> [Install WSL](https://learn.microsoft.com/en-us/windows/wsl/install)  
-> [Basic commands for WSL](https://learn.microsoft.com/en-us/windows/wsl/basic-commands)
-
----
-
-> **Next Article**  
+> **Next Article** ➡️  
 > [[Baseline Packages]]

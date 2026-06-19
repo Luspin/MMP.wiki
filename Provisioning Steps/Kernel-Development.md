@@ -62,5 +62,5 @@ You should see a U-Boot legacy ARM Linux kernel image in the output.
 
 ---
 
-> **Previous Article**  
+> ⬅️ **Previous Article**  
 > [[Deployment and Testing]]

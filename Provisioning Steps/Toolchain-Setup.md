@@ -1,8 +1,10 @@
-To build software for the **Miyoo Mini Plus**, install a matching cross-compilation toolchain in your WSL environment under `/opt`.  
-The commands below use the public toolchain archive provided by GitHub user **[steward-fu](https://github.com/steward-fu)**.
+Install a matching cross-compilation toolchain in your WSL environment to build software for the **Miyoo Mini+**.
+
+> [!NOTE]  
+> The commands below make use of the public toolchain archive provided by GitHub user **[steward-fu](https://github.com/steward-fu)**.
 
 ```bash
-# Download steward-fu's Miyoo Mini Plus toolchain (around 700 MB):
+# Download steward-fu's Miyoo Mini+ toolchain (around 700 MB):
 toolchainUrl="https://github.com/steward-fu/website/releases/download/miyoo-mini-plus/toolchain.tar.gz"
 archiveName="mmiyoo_toolchain.tar.gz"
 
@@ -59,8 +61,8 @@ ls \
 
 ---
 
-> **Previous Article**  
+> ⬅️ **Previous Article**  
 > [[Optional Packages]]
 
-> **Next Article**  
+> **Next Article** ➡️  
 > [[Hello World]]

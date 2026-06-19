@@ -1,4 +1,4 @@
-Run these commands inside WSL Ubuntu to prepare a baseline environment.
+Prepare a baseline environment by running these commands inside WSL Ubuntu.
 
 ```bash
 # Update package lists, if necessary:
@@ -42,6 +42,7 @@ sudo apt install --assume-yes \
 
 # Remove cached package files that are no longer required:
 sudo apt autoclean --assume-yes
+
 # Remove dependency packages that are no longer required:
 sudo apt autoremove --assume-yes
 ```
@@ -110,8 +111,8 @@ done
 
 ---
 
-> **Previous Article**  
+> ⬅️ **Previous Article**  
 > [[WSL (Windows Subsystem for Linux)]]
 
-> **Next Article**  
+> **Next Article** ➡️  
 > [[Optional Packages]]

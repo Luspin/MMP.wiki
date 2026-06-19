@@ -65,7 +65,7 @@ venv: /usr/lib/python3.14/venv/__init__.py
 It provides disassembly, decompilation, debugging, and analysis features for many architectures and file formats, and can be extended with custom plugins and scripts.
 
 > [!NOTE]  
-> These instructions target the latest Ghidra release at the time of writing: **12.1**.
+> These instructions target the latest Ghidra release at the time of writing: **12.1.2**.
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
 ```bash
@@ -163,7 +163,7 @@ Alternatively, if you want native CPython scripting support:
 This is a very active project, so please refer to the official GitHub repository for the latest installation instructions.
 
 > [!NOTE]  
-> These instructions target the latest Ghidra MCP Server release at the time of writing: **5.13.1**.  
+> These instructions target the latest Ghidra MCP Server release at the time of writing: **5.14.1**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
 Run these commands **after** installing both the **Python** tooling and **Ghidra**:
@@ -266,8 +266,8 @@ Run a quick smoke test that only verifies the wrapper and bundled JAR execution:
 
 ---
 
-> **Previous Article**  
+> ⬅️ **Previous Article**  
 > [[Baseline Packages]]
 
-> **Next Article**  
+> **Next Article** ➡️  
 > [[Toolchain Setup]]
