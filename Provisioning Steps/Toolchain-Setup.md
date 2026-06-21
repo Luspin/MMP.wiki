@@ -1,10 +1,9 @@
 Install a matching cross-compilation toolchain in your WSL environment to build software specifically targetting the **Miyoo Mini+**.
 
 > [!NOTE]  
-> The commands below make use of the public toolchain archive provided by GitHub user **[steward-fu](https://github.com/steward-fu)**.
->
+> The commands below make use of the public toolchain archive provided by GitHub user **[steward-fu](https://github.com/steward-fu)**:
 > | Property         | Value                                                                   |
-> | ---------------- | ----------------------------------------------------------------------- |
+> | :--------------- | :---------------------------------------------------------------------- |
 > | **Version**      | GCC 8.2.1 (2018/08/02)                                                  |
 > | **Release**      | GNU Toolchain for the A-profile Architecture 8.2-2018-08 (arm-rel-8.23) |
 > | **Target**       | `arm-linux-gnueabihf`                                                   |
