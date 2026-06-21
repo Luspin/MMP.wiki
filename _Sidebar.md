@@ -8,5 +8,3 @@
 4. [[Toolchain Setup]]
 5. [[Hello World]]
 6. [[Deployment and Testing]]
-7. [[Kernel Development]]
-  
