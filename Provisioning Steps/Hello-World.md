@@ -24,7 +24,7 @@ arm-linux-gnueabihf-gcc \
 
 ### Optional Steps
 
-Verify that the compiled file targets ARM Linux rather than the WSL host machine:
+Verify that the compiled file targets ARM Linux:
 
 ```bash
 file helloWorld

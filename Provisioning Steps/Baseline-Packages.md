@@ -31,6 +31,7 @@ baselinePackages=(
   file             # Provides file type identification.
   git              # Provides a source control client.
   patch            # Provides diff patch application.
+  rsync            # Provides efficient file transfer and synchronization.
   sshpass          # Provides non-interactive SSH password authentication.
   unzip            # Provides ZIP archive extraction.
   wget             # Provides a non-interactive network downloader.
@@ -75,6 +76,7 @@ baselineCommands=(
   file
   git
   patch
+  rsync
   sshpass
   unzip
   wget
@@ -104,6 +106,7 @@ done
   file         /usr/bin/file
   git          /usr/bin/git
   patch        /usr/bin/patch
+  rsync        /usr/bin/rsync
   sshpass      /usr/bin/sshpass
   unzip        /usr/bin/unzip
   wget         /usr/bin/wget
