@@ -1,4 +1,4 @@
-Install a matching cross-compilation toolchain in your WSL environment to build software for the **Miyoo Mini+**.
+Install a matching cross-compilation toolchain in your WSL environment to build software specifically targetting the **Miyoo Mini+**.
 
 > [!NOTE]  
 > The commands below make use of the public toolchain archive provided by GitHub user **[steward-fu](https://github.com/steward-fu)**.

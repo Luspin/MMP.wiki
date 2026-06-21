@@ -1,4 +1,4 @@
-Finally, the time has come to build your first C program for the **Miyoo Mini+**, and subsequently compile it with the device toolchain installed in [[Toolchain Setup]].
+Finally, the time has come to build a basic C program for the **Miyoo Mini+**, and subsequently compile it with the device toolchain installed in [[Toolchain Setup]].
 
 ```bash
 # Create a small project directory under '~/src' and navigate into it:

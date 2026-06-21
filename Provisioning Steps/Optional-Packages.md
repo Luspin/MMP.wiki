@@ -1,5 +1,14 @@
 Depending on the development needs of your project, you may need to install additional packages beyond the [[Baseline Packages]] set.
 
+## Contents
+
+- [Python](#python)
+- [Ghidra](#ghidra)
+- [Ghidra MCP Server](#ghidra-mcp-server)
+- [OpenDataLoader PDF](#opendataloader-pdf)
+
+---
+
 ### Python
 
 The `python3` package from `apt` ships without `pip` or `venv` on modern Ubuntu installations, so they need to be explicitly installed if you plan to use Python packages or Python-based tools.
@@ -160,7 +169,7 @@ Alternatively, if you want native CPython scripting support:
 ### Ghidra MCP Server
 
 [Ghidra MCP Server](https://github.com/bethington/ghidra-mcp) adds MCP tooling for AI-assisted reverse engineering workflows in Ghidra.  
-This is a very active project, so please refer to the official GitHub repository for the latest installation instructions.
+This is a very active project, so please remember to validate against the official GitHub repository for the latest installation instructions.
 
 > [!NOTE]  
 > These instructions target the latest Ghidra MCP Server release at the time of writing: **5.14.1**.  
