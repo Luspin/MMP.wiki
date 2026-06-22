@@ -10,9 +10,16 @@ Run these commands **after** installing the **Python** tooling:
 # Update package lists, if necessary:
 sudo apt update --assume-yes
 
-# Install a working Java runtime:
+# Install a working Java runtime and the optional packages suggested by 'apt':
 sudo apt install --assume-yes \
-  default-jre
+  default-jre \
+  libnss-mdns \
+  avahi-autoipd \
+  fonts-ipafont-mincho \
+  fonts-ipafont-gothic \
+  fonts-wqy-zenhei \
+  fonts-wqy-microhei \
+  fonts-indic
 
 mkdir --parents "$HOME/.venvs"
 

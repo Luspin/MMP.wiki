@@ -40,8 +40,8 @@ arm-linux-gnueabihf-readelf \
 This should output `Class: ELF32` and `Machine: ARM`.
 
 > [!NOTE]  
-> The resulting binary is meant to run on the **Miyoo Mini+** device itself.  
-> It will not run inside a normal WSL Ubuntu shell, unless you have compatible ARM emulation available.
+> The resulting binary is meant to run **only** on the **Miyoo Mini+**.  
+> It will not run inside a normal Ubuntu environment, unless you have compatible ARM emulation available.
 
 ---
 

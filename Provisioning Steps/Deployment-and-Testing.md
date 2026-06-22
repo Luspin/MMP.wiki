@@ -6,6 +6,12 @@ You can also leverage `sshpass` to avoid repeated password prompts, as demonstra
 ipAddress="192.168.1.128"
 user="root"
 remoteDirectory="/mnt/SDCARD/helloWorld"
+sshOptions=(
+    -o StrictHostKeyChecking=accept-new
+    -o MACs=hmac-sha1
+    -o IgnoreUnknown=WarnWeakCrypto
+    -o WarnWeakCrypto=no
+)
 
 # Read the SSH password:
 read -r -s -p "SSH password: " SSHPASS
@@ -14,24 +20,20 @@ printf '\n'
 
 # Create the destination directory on the Miyoo Mini+ device:
 sshpass -e ssh \
-    -o StrictHostKeyChecking=accept-new \
-    -o MACs=hmac-sha1 \
+    "${sshOptions[@]}" \
     "$user@$ipAddress" \
     "mkdir -p '$remoteDirectory'"
 
 # Copy the 'helloWorld' binary built in the previous article.
-# '-O' forces the legacy SCP protocol for SSH servers without SFTP support:
-sshpass -e scp \
-    -O \
-    -o StrictHostKeyChecking=accept-new \
-    -o MACs=hmac-sha1 \
-    "$HOME/src/mmiyoo/helloWorld/helloWorld" \
-    "$user@$ipAddress:$remoteDirectory/helloWorld"
+sshpass -e ssh \
+    "${sshOptions[@]}" \
+    "$user@$ipAddress" \
+    "cat > '$remoteDirectory/helloWorld' && chmod 755 '$remoteDirectory/helloWorld'" \
+    < "$HOME/src/mmiyoo/helloWorld/helloWorld"
 
 # Mark the binary as runnable, then run it on the Miyoo Mini+ device:
 sshpass -e ssh \
-    -o StrictHostKeyChecking=accept-new \
-    -o MACs=hmac-sha1 \
+    "${sshOptions[@]}" \
     "$user@$ipAddress" \
     "chmod +x '$remoteDirectory/helloWorld' && '$remoteDirectory/helloWorld'"
 

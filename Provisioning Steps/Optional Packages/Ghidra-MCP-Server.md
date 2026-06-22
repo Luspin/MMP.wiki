@@ -49,5 +49,5 @@ PYTHON
 ```
 
 > [!NOTE]  
-> Modern Ubuntu releases mark `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.
-> Install Python packages inside `.venv` instead; so they are isolated from `apt`-managed packages and allow `pip` to work normally.
+> Modern Ubuntu releases mark `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.  
+> Install Python packages inside `.venv` instead; ensuring they are isolated from `apt`-managed packages and allow `pip` to work normally.

@@ -2,16 +2,16 @@ Install a matching cross-compilation toolchain in your WSL environment to build 
 
 > [!NOTE]  
 > The commands below make use of the public toolchain archive provided by GitHub user **[steward-fu](https://github.com/steward-fu)**:
-> | Property         | Value                                                                   |
+> | Property | Value |
 > | :--------------- | :---------------------------------------------------------------------- |
-> | **Version**      | GCC 8.2.1 (2018/08/02)                                                  |
-> | **Release**      | GNU Toolchain for the A-profile Architecture 8.2-2018-08 (arm-rel-8.23) |
-> | **Target**       | `arm-linux-gnueabihf`                                                   |
-> | **Architecture** | `armv7-a`                                                               |
-> | **FPU/Float**    | `NEON, hard-float (--with-float=hard)`                                  |
-> | **Thread Model** | `POSIX`                                                                 |
-> | **Languages**    | `C, C++, Fortran`                                                       |
-> | **Copyright**    | <sup>©</sup> 2018 Free Software Foundation (FSF)                        |
+> | **Version** | GCC 8.2.1 (2018/08/02) |
+> | **Release** | GNU Toolchain for the A-profile Architecture 8.2-2018-08 (arm-rel-8.23) |
+> | **Target** | `arm-linux-gnueabihf` |
+> | **Architecture** | `armv7-a` |
+> | **FPU/Float** | `NEON, hard-float (--with-float=hard)` |
+> | **Thread Model** | `POSIX` |
+> | **Languages** | `C, C++, Fortran` |
+> | **Copyright** | <sup>©</sup> 2018 Free Software Foundation (FSF) |
 
 ```bash
 # Download steward-fu's Miyoo Mini+ toolchain (around 700 MB):
@@ -42,7 +42,7 @@ sudo mv "$temporaryDirectory/prebuilt" /opt/
 export PATH="/opt/mmiyoo/bin:$PATH"
 printf '\nexport PATH="/opt/mmiyoo/bin:$PATH"\n' >> "$HOME/.bashrc"
 
-# Clean up the TEMP directory:
+# Remove the TEMP directory:
 rm \
     --recursive \
     --force \
