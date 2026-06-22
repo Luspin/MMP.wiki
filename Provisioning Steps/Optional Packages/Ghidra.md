@@ -80,13 +80,13 @@ fi
 To launch Ghidra with the standard UI, run:
 
 ```bash
-"$GHIDRA_HOME/ghidraRun"
+"$GHIDRA_HOME/ghidraRun" &
 ```
 
 Alternatively, if you want native CPython scripting support:
 
 ```bash
-"$GHIDRA_HOME/support/pyghidraRun"
+"$GHIDRA_HOME/support/pyghidraRun" &
 ```
 
 > [!IMPORTANT]  

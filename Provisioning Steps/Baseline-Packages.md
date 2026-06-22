@@ -88,7 +88,7 @@ for commandName in "${baselineCommands[@]}"; do
 done
 ```
 
-```bash
+```text
   gcc          /usr/bin/gcc
   g++          /usr/bin/g++
   make         /usr/bin/make

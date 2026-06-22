@@ -67,8 +67,7 @@ For remote debugging, start `gdbserver` on the device and connect to it from GDB
 /mnt/SDCARD/.tmp_update/bin/gdbserver :1234 /mnt/SDCARD/path/To/Program
 ```
 
-```sh
-# On the WSL host:
+```gdb
 target remote 192.168.1.128:1234
 ```
 

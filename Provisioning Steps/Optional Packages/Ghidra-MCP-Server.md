@@ -13,13 +13,12 @@ sudo apt update --assume-yes
 
 # Install prerequisites for Ghidra MCP Server:
 sudo apt install --assume-yes \
-  curl \
   ddd \
   jq \
   maven
 
 # Clone the Ghidra MCP Server repository:
-mkdir --parents "$HOME/src"
+mkdir --parents "$HOME/src/bethington"
 git clone \
   --depth=1 \
   --single-branch \
@@ -50,5 +49,5 @@ PYTHON
 ```
 
 > [!NOTE]  
-> Modern Ubuntu marks `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.  
+> Modern Ubuntu releases mark `/usr/bin/python3` as externally managed, so `pip install <pkg>` and `pip install --user <pkg>` will refuse to modify it.
 > Install Python packages inside `.venv` instead; so they are isolated from `apt`-managed packages and allow `pip` to work normally.

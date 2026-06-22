@@ -64,7 +64,7 @@ ls \
         '^(mmiyoo|prebuilt)$'
 ```
 
-```bash
+```text
   mmiyoo
   prebuilt
 ```

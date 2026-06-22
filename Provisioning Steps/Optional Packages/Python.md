@@ -45,7 +45,7 @@ PYTHON
 You should see a recent **Python** version string, an **OpenSSL** version string, and working `pip`, `pipx`, and `venv` commands.  
 Exact version numbers will vary by date and Ubuntu release.
 
-```bash
+```text
 3.14.4 (main, Apr  8 2026, 04:02:31) [GCC 15.2.0]
 ssl: OpenSSL 3.5.5 27 Jan 2026
 pip 25.1.1 from /usr/lib/python3/dist-packages/pip (python 3.14)
