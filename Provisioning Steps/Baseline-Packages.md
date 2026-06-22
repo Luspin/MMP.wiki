@@ -118,4 +118,4 @@ done
 > [[WSL (Windows Subsystem for Linux)]]
 
 > **Next Article** ➡️  
-> [[Optional-Packages]]
+> [[Optional-Packages|Optional Packages]]
