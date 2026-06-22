@@ -72,7 +72,7 @@ ls \
 ---
 
 > ⬅️ **Previous Article**  
-> [[Optional Packages]]
+> [[Optional-Packages]]
 
 > **Next Article** ➡️  
 > [[Hello World]]
