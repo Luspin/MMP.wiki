@@ -1,4 +1,4 @@
-Prepare a baseline environment by running these commands inside WSL Ubuntu.
+Prepare a baseline environment by running these commands in Ubuntu.
 
 ```bash
 # Update package lists, if necessary:
@@ -7,7 +7,6 @@ sudo apt update --assume-yes
 # Upgrade installed packages to their latest available versions, if necessary:
 sudo apt full-upgrade --assume-yes
 
-# Baseline Packages
 baselinePackages=(
   # Core Build Tools
   build-essential  # Provides GCC, G++, make, and libc headers.
@@ -37,7 +36,7 @@ baselinePackages=(
   wget             # Provides a non-interactive network downloader.
 )
 
-# Install the 'baselinePackages' listed above:
+# Install the 'baselinePackages':
 sudo apt install --assume-yes \
   "${baselinePackages[@]}"
 
@@ -55,7 +54,7 @@ sudo apt autoremove --assume-yes
 
 ### Optional Steps
 
-Verify that the expected baseline commands are available:
+Verify that the commands for the installed `baselinePackages` are available:
 
 ```bash
 baselineCommands=(
@@ -114,8 +113,8 @@ done
 
 ---
 
-> ⬅️ **Previous Article**  
+> **Previous Article**  
 > [[WSL (Windows Subsystem for Linux)]]
 
-> **Next Article** ➡️  
+> **Next Article**  
 > [Optional Packages](https://github.com/Luspin/MMP/wiki/Optional-Packages)

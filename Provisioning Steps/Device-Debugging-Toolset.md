@@ -2,17 +2,17 @@ You can download prebuilt binary-analysis and debugging tools for the **Miyoo Mi
 
 ### What's Included
 
-| Binary      | Version       | Linkage       | Use Cases                                        |
-| :---------- | :------------ | :------------ | :----------------------------------------------- |
-| `addr2line` | binutils 2.32 | dynamic glibc | Map addresses to source lines with `DEBUG` info. |
-| `nm`        | ↑             | ↑             | List symbols in binaries and object files.       |
-| `objdump`   | ↑             | ↑             | Disassemble code and inspect relocations.        |
-| `readelf`   | ↑             | ↑             | Inspect ELF headers, sections, and dependencies. |
-| `file`      | 5.39          | ↑             | Identify file types using `MAGIC` <`magic.mgc`>. |
-| `gdb`       | 8.3.1         | ↑             | Debug programs directly on the device via GDB.   |
-| `gdbserver` | 8.3.1         | static        | Let host's GDB debug a program on the device.    |
-| `strace`    | 5.10          | ↑             | Trace a process's system calls.                  |
-| `ldd`       | Shell script  | --            | Show shared library dependencies.                |
+| Binary      | Version       | Linkage       | Use Cases                                           |
+| :---------- | :------------ | :------------ | :-------------------------------------------------- |
+| `addr2line` | binutils 2.32 | dynamic glibc | Map addresses to source lines with `DEBUG` info.    |
+| `nm`        | ↑             | ↑             | List symbols in binaries and object files.          |
+| `objdump`   | ↑             | ↑             | Disassemble code and inspect relocations.           |
+| `readelf`   | ↑             | ↑             | Inspect ELF headers, sections, and dependencies.    |
+| `file`      | 5.39          | ↑             | Identify file types using `MAGIC` <`magic.mgc`>.    |
+| `gdb`       | 8.3.1         | ↑             | Debug programs on the device via GDB.               |
+| `gdbserver` | 8.3.1         | static        | Allows remote debugging of device programs via GDB. |
+| `strace`    | 5.10          | ↑             | Trace a process's system calls.                     |
+| `ldd`       | Shell script  | --            | Show shared library dependencies.                   |
 
 > [!NOTE]  
 > Dynamically linked binaries use the device's existing **glibc** loader and libraries; including `/lib/ld-linux-armhf.so.3`, `/lib/libc.so.6`; and, where needed, `/lib/libdl.so.2` or `/lib/libm.so.6`.
@@ -20,11 +20,12 @@ You can download prebuilt binary-analysis and debugging tools for the **Miyoo Mi
 ### Using the Prebuilt Bundle
 
 ```bash
-# SSH connection details for your Miyoo Mini+ will depend on your firmware and LAN setup:
+# SSH connection details for your Miyoo Mini+ will depend on its firmware and your LAN setup:
 ipAddress="192.168.1.128"
 user="root"
 localDirectory="$HOME/binaries"
 remoteDirectory="/mnt/SDCARD/.tmp_update/bin"
+
 sshOptions=(
     -o StrictHostKeyChecking=accept-new
     -o MACs=hmac-sha1
@@ -167,8 +168,8 @@ Source versions are fixed by default in the `build.sh` script:
 
 ---
 
-> ⬅️ **Previous Article**  
+> **Previous Article**  
 > [[Deployment and Testing]]
 
-> **Next Article** ➡️  
+> **Next Article**  
 > [[GDB Usage]]

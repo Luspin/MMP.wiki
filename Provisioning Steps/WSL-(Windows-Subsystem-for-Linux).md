@@ -13,14 +13,14 @@ wsl --install --no-distribution
 wsl --update
 wsl --install --distribution Ubuntu
 
-# Once the user credentials are set up, you can exit the Ubuntu terminal and return to PowerShell.
+# Once the Linux user credentials are set up, you can exit the Ubuntu terminal and return to PowerShell.
 
-# Confirm the installed distribution name, then set "Ubuntu" as the default WSL distribution:
+# Confirm the installed distribution name, then set Ubuntu as the default WSL distribution:
 wsl --list --verbose
-wsl --set-default Ubuntu # replace "Ubuntu" if you chose a different distribution name.
+wsl --set-default Ubuntu
 
-# Start the "Ubuntu" distribution:
-wsl --distribution Ubuntu # replace "Ubuntu" if you chose a different distribution name.
+# Start the Ubuntu distribution:
+wsl --distribution Ubuntu
 ```
 
 ---
@@ -35,10 +35,10 @@ If you want to start from a clean slate, or accidentally installed the wrong Lin
 ```powershell
 wsl --shutdown
 wsl --list --verbose
-wsl --unregister Ubuntu # replace "Ubuntu" if you chose a different distribution name.
+wsl --unregister Ubuntu
 ```
 
 ---
 
-> **Next Article** ➡️  
+> **Next Article**  
 > [[Baseline Packages]]

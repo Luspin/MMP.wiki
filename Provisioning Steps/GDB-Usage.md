@@ -16,8 +16,8 @@ target remote 192.168.1.128:1234
 
 ---
 
-> ⬅️ **Previous Article**  
+> **Previous Article**  
 > [[Device Debugging Toolset]]
 
-> **Next Article** ➡️  
+> **Next Article**  
 > \-\-

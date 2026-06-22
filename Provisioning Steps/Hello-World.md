@@ -16,7 +16,7 @@ int main(void)
 }
 C
 
-# Build an ARM binary for the Miyoo Mini+:
+# Compile it as an ARM binary for the Miyoo Mini+:
 arm-linux-gnueabihf-gcc \
     -o helloWorld \
     helloWorld.c
@@ -40,13 +40,13 @@ arm-linux-gnueabihf-readelf \
 This should output `Class: ELF32` and `Machine: ARM`.
 
 > [!NOTE]  
-> The resulting binary is meant to run **only** on the **Miyoo Mini+**.  
+> The resulting `helloWorld` binary is meant to run **only** on the **Miyoo Mini+**.  
 > It will not run inside a normal Ubuntu environment, unless you have compatible ARM emulation available.
 
 ---
 
-> ⬅️ **Previous Article**  
+> **Previous Article**  
 > [[Toolchain Setup]]
 
-> **Next Article** ➡️  
+> **Next Article**  
 > [[Deployment and Testing]]

@@ -9,8 +9,8 @@ Depending on the development needs of your project, you may need to install addi
 
 ---
 
-> ⬅️ **Previous Article**  
+> **Previous Article**  
 > [[Baseline Packages]]
 
-> **Next Article** ➡️  
+> **Next Article**  
 > [[Toolchain Setup]]

@@ -2,10 +2,11 @@ If the firmware installed on your **Miyoo Mini+** device (e.g. [Onion OS](https:
 You can also leverage `sshpass` to avoid repeated password prompts, as demonstrated below.
 
 ```bash
-# SSH connection details for your Miyoo Mini+ will depend on your firmware and LAN setup:
+# SSH connection details for your Miyoo Mini+ will depend on its firmware and your LAN setup:
 ipAddress="192.168.1.128"
 user="root"
 remoteDirectory="/mnt/SDCARD/helloWorld"
+
 sshOptions=(
     -o StrictHostKeyChecking=accept-new
     -o MACs=hmac-sha1
@@ -17,7 +18,7 @@ sshOptions=(
 read -r -s -p "SSH password: " SSHPASS && printf '\n'
 export SSHPASS
 
-# Create the destination directory on the Miyoo Mini+:
+# Create the $remoteDirectory on the Miyoo Mini+:
 sshpass -e ssh \
     "${sshOptions[@]}" \
     "$user@$ipAddress" \
@@ -44,8 +45,8 @@ unset SSHPASS
 
 ---
 
-> ⬅️ **Previous Article**  
+> **Previous Article**  
 > [[Hello World]]
 
-> **Next Article** ➡️  
+> **Next Article**  
 > [[Device Debugging Toolset]]
