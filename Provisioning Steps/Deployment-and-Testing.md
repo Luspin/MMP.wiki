@@ -7,7 +7,7 @@ ipAddress="192.168.1.128"
 user="root"
 remoteDirectory="/mnt/SDCARD/helloWorld"
 
-# Read the SSH password without displaying it in the terminal:
+# Read the SSH password:
 read -r -s -p "SSH password: " SSHPASS
 export SSHPASS
 printf '\n'
