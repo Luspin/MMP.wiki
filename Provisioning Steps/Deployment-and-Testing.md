@@ -1,4 +1,4 @@
-If the firmware installed on your **Miyoo Mini+** device supports the SSH protocol (for example, [Onion OS](https://onionui.github.io/docs/network/ssh)), then you can accelerate testing cycles by not having to constantly copy binaries to the SD card manually.  
+If the firmware installed on your **Miyoo Mini+** device (e.g. [Onion OS](https://onionui.github.io/docs/network/ssh)) supports the **SSH** protocol, then testing cycles can be accelerated by not having to manually copy binaries to the SD card.  
 You can also leverage `sshpass` to avoid repeated password prompts, as demonstrated below.
 
 ```bash
@@ -19,7 +19,7 @@ sshpass -e ssh \
     "$user@$ipAddress" \
     "mkdir -p '$remoteDirectory'"
 
-# Copy the helloWorld executable built in the previous article.
+# Copy the 'helloWorld' binary built in the previous article.
 # '-O' forces the legacy SCP protocol for SSH servers without SFTP support:
 sshpass -e scp \
     -O \
@@ -28,7 +28,7 @@ sshpass -e scp \
     "$HOME/src/mmiyoo/helloWorld/helloWorld" \
     "$user@$ipAddress:$remoteDirectory/helloWorld"
 
-# Mark the executable as runnable, then run it on the Miyoo Mini+ device:
+# Mark the binary as runnable, then run it on the Miyoo Mini+ device:
 sshpass -e ssh \
     -o StrictHostKeyChecking=accept-new \
     -o MACs=hmac-sha1 \

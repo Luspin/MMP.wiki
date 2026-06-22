@@ -1,7 +1,7 @@
 Finally, the time has come to build a basic C program for the **Miyoo Mini+**, and subsequently compile it with the device toolchain installed in [[Toolchain Setup]].
 
 ```bash
-# Create a small project directory under '~/src' and navigate into it:
+# Create a project directory under '$HOME/src' and navigate into it:
 mkdir --parents "$HOME/src/mmiyoo/helloWorld"
 cd "$HOME/src/mmiyoo/helloWorld"
 
@@ -16,7 +16,7 @@ int main(void)
 }
 C
 
-# Build an ARM Linux executable for the Miyoo Mini+:
+# Build an ARM binary for the Miyoo Mini+:
 arm-linux-gnueabihf-gcc \
     -o helloWorld \
     helloWorld.c
@@ -40,8 +40,8 @@ arm-linux-gnueabihf-readelf \
 This should output `Class: ELF32` and `Machine: ARM`.
 
 > [!NOTE]  
-> The resulting binary is meant to run on the Miyoo Mini+ device itself.  
-> It will not run inside a normal WSL Ubuntu shell unless you have compatible ARM emulation available.
+> The resulting binary is meant to run on the **Miyoo Mini+** device itself.  
+> It will not run inside a normal WSL Ubuntu shell, unless you have compatible ARM emulation available.
 
 ---
 

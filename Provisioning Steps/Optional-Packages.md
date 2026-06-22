@@ -1,6 +1,6 @@
 Depending on the development needs of your project, you may need to install additional packages beyond the [[Baseline Packages]] set.
 
-## Contents
+## Table of Contents
 
 - [Python](#python)
 - [Ghidra](#ghidra)
@@ -227,7 +227,7 @@ PYTHON
 
 ### OpenDataLoader PDF
 
-[OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) is a Python wrapper around a Java CLI that extracts structured data from PDFs (text, tables, layout, etc.).
+[OpenDataLoader PDF](https://github.com/opendataloader-project/opendataloader-pdf) is a Python wrapper around a Java CLI that extracts structured data from PDFs (text, tables, layout, etc.) to Markdown, CSV, or JSON formats, that can be more easily processed by LLM coding agents.
 
 > [!NOTE]  
 > These instructions target the latest OpenDataLoader PDF release at the time of writing: **2.4.7**.  

@@ -8,10 +8,10 @@ Install a matching cross-compilation toolchain in your WSL environment to build 
 > | **Release**      | GNU Toolchain for the A-profile Architecture 8.2-2018-08 (arm-rel-8.23) |
 > | **Target**       | `arm-linux-gnueabihf`                                                   |
 > | **Architecture** | `armv7-a`                                                               |
-> | **FPU /Float**   | `NEON, hard-float (--with-float=hard)`                                  |
+> | **FPU/Float**    | `NEON, hard-float (--with-float=hard)`                                  |
 > | **Thread Model** | `POSIX`                                                                 |
 > | **Languages**    | `C, C++, Fortran`                                                       |
-> | **Copyright**    | © 2018 Free Software Foundation (FSF)                                   |
+> | **Copyright**    | <sup>©</sup> 2018 Free Software Foundation (FSF)                        |
 
 ```bash
 # Download steward-fu's Miyoo Mini+ toolchain (around 700 MB):
@@ -32,10 +32,10 @@ tar \
     --file="$archiveName" \
     --directory="$temporaryDirectory"
 
-# Move the extracted toolchain folders into '/opt':
-# 'mmiyoo' contains Miyoo-specific tools and target files.
+# Move the extracted toolchain folders into '/opt'
+# 'mmiyoo' contains Miyoo-specific tools and target files:
 sudo mv "$temporaryDirectory/mmiyoo" /opt/
-# 'prebuilt' contains the ARM cross-compiler toolchain.
+# 'prebuilt' contains the ARM cross-compiler toolchain:
 sudo mv "$temporaryDirectory/prebuilt" /opt/
 
 # Make the toolchain binaries available in the current shell session and future Bash sessions:
