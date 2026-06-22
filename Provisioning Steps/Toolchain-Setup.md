@@ -72,7 +72,7 @@ ls \
 ---
 
 > ⬅️ **Previous Article**  
-> [[Optional-Packages|Optional Packages]]
+> [Optional Packages](https://github.com/Luspin/MMP/wiki/Optional-Packages)
 
 > **Next Article** ➡️  
 > [[Hello World]]
