@@ -1,4 +1,4 @@
-Prebuilt binary-analysis and debugging tools for the **Miyoo Mini+** can be downloaded from the main [MMP](https://github.com/Luspin/MMP/) repository.
+You can download prebuilt binary-analysis and debugging tools for the **Miyoo Mini+** from the main [MMP](https://github.com/Luspin/MMP/) repository.
 
 ### What's Included
 
@@ -20,7 +20,7 @@ Prebuilt binary-analysis and debugging tools for the **Miyoo Mini+** can be down
 ### Using the Prebuilt Bundle
 
 ```bash
-# SSH connection details for your Miyoo Mini+ device will depend on your firmware and LAN setup:
+# SSH connection details for your Miyoo Mini+ will depend on your firmware and LAN setup:
 ipAddress="192.168.1.128"
 user="root"
 localDirectory="$HOME/binaries"
@@ -33,11 +33,10 @@ sshOptions=(
 )
 
 # Read the SSH password:
-read -r -s -p "SSH password: " SSHPASS
+read -r -s -p "SSH password: " SSHPASS && printf '\n'
 export SSHPASS
-printf '\n'
 
-# Download the prebuilt binaries to the '$localDirectory':
+# Download the prebuilt binaries to the $localDirectory:
 githubRawBaseUrl="https://github.com/Luspin/MMP/raw/refs/heads/main/src/tools/binaries"
 
 binaryFiles=(
@@ -60,7 +59,7 @@ wgetOptions=(
     --no-http-keep-alive
     --random-wait
     --retry-on-http-error=429,500,502,503,504
-    --tries=5
+    --tries=3
     --wait=5
     --waitretry=10
 )
@@ -71,7 +70,7 @@ for binaryFile in "${binaryFiles[@]}"; do
     printf '%s/%s\n' "$githubRawBaseUrl" "$binaryFile"
 done | wget "${wgetOptions[@]}"
 
-# Create the $remoteDirectory on the Miyoo Mini+ device:
+# Create the $remoteDirectory on the Miyoo Mini+:
 sshpass -e ssh \
     "${sshOptions[@]}" \
     "$user@$ipAddress" \
@@ -102,7 +101,7 @@ unset SSHPASS
 
 ### Optional Steps
 
-After copying the binaries to the **Miyoo Mini+**, you can SSH into it with the $remoteDirectory added to its `PATH`:
+After copying the binaries to the **Miyoo Mini+**, you can SSH into it with the `$remoteDirectory` available under `PATH`:
 
 ```bash
 # 'MAGIC' lets 'file' find 'magic.mgc' without passing '--magic-file' each time:
@@ -117,23 +116,25 @@ sshpass -e ssh \
 
 ### Rebuilding From Source
 
-You can run the `build.sh` script directly from the [MMP](https://github.com/Luspin/MMP/) repository if you need to regenerate the `binaries/` bundle:
+If you need to regenerate the `binaries/` bundle, then you can do so by running the `build.sh` script directly from the [MMP](https://github.com/Luspin/MMP/) repository.  
+The `build.sh` script creates the `src/`, `src/Downloads/`, and `binaries/` directories next to `build.sh`.  
+It then downloads source archives into `src/Downloads/`, extracts source trees under `src/`, cross-compiles the tools, and stages the results under the `binaries/` directory.
 
 ```bash
 # Set the local build directory and GitHub source URL:
 toolSourceDirectory="$HOME/src/MMP/src/tools"
 toolSourceBaseUrl="https://github.com/Luspin/MMP/raw/refs/heads/main/src/tools"
 
-# Create the directory layout expected by 'build.sh':
+# Create the directory layout that is expected by 'build.sh':
 mkdir --parents "$toolSourceDirectory/binaries"
 cd "$toolSourceDirectory"
 
-# Download the build script:
+# Download 'build.sh':
 wget \
     --output-document=build.sh \
     "$toolSourceBaseUrl/build.sh"
 
-# Download the maintained 'ldd' wrapper required by the build script:
+# Download the maintained 'ldd' wrapper required by 'build.sh':
 wget \
     --output-document=binaries/ldd \
     "$toolSourceBaseUrl/binaries/ldd"
@@ -143,12 +144,9 @@ chmod 755 \
     build.sh \
     binaries/ldd
 
-# Build:
+# Run 'build.sh':
 ./build.sh
 ```
-
-The `build.sh` script creates `src/`, `src/Downloads/`, and `binaries/` next to `build.sh`.  
-It then downloads source archives into `src/Downloads/`, extracts source trees under `src/`, cross-compiles the tools, and stages the result in `binaries/`.
 
 > [!NOTE]
 >
@@ -157,7 +155,7 @@ It then downloads source archives into `src/Downloads/`, extracts source trees u
 
 ---
 
-Source versions are fixed by default in the `build.sh` script, but you can edit the script to build different versions if needed:
+Source versions are fixed by default in the `build.sh` script:
 
 | Tool(s)                                 | Source package | Version |
 | :-------------------------------------- | :------------- | :------ |

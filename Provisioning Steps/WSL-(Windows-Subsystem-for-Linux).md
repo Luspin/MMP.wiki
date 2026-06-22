@@ -13,7 +13,7 @@ wsl --install --no-distribution
 wsl --update
 wsl --install --distribution Ubuntu
 
-# Once the user credentials are set up, you can exit the WSL terminal and return to PowerShell.
+# Once the user credentials are set up, you can exit the Ubuntu terminal and return to PowerShell.
 
 # Confirm the installed distribution name, then set "Ubuntu" as the default WSL distribution:
 wsl --list --verbose

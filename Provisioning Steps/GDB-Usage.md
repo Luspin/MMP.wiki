@@ -1,12 +1,13 @@
-Remote debugging lets a program run on the **Miyoo Mini+** while GDB controls it from the WSL host.  
-After installing the tools from the [[Device Debugging Toolset]], start `gdbserver` on the device and connect to it from GDB on the WSL host:
+Remote debugging lets you run a program on the **Miyoo Mini+** while controlling it from the Ubuntu host using GDB.  
+After installing the tools from the [[Device Debugging Toolset]], start `gdbserver` on the device and connect to it from GDB on the Ubuntu host:
 
 ```sh
-# On the Miyoo Mini+ device:
+# On the Miyoo Mini+:
 /mnt/SDCARD/.tmp_update/bin/gdbserver :1234 /mnt/SDCARD/path/To/Program
 ```
 
-```gdb
+```sh
+# On the Ubuntu host:
 target remote 192.168.1.128:1234
 ```
 
@@ -19,4 +20,4 @@ target remote 192.168.1.128:1234
 > [[Device Debugging Toolset]]
 
 > **Next Article** ➡️  
-> TBD
+> \-\-

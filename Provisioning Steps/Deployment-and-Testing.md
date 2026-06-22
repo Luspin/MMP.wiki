@@ -2,7 +2,7 @@ If the firmware installed on your **Miyoo Mini+** device (e.g. [Onion OS](https:
 You can also leverage `sshpass` to avoid repeated password prompts, as demonstrated below.
 
 ```bash
-# SSH connection details for your Miyoo Mini+ device will depend on your firmware and LAN setup:
+# SSH connection details for your Miyoo Mini+ will depend on your firmware and LAN setup:
 ipAddress="192.168.1.128"
 user="root"
 remoteDirectory="/mnt/SDCARD/helloWorld"
@@ -14,30 +14,28 @@ sshOptions=(
 )
 
 # Read the SSH password:
-read -r -s -p "SSH password: " SSHPASS
+read -r -s -p "SSH password: " SSHPASS && printf '\n'
 export SSHPASS
-printf '\n'
 
-# Create the destination directory on the Miyoo Mini+ device:
+# Create the destination directory on the Miyoo Mini+:
 sshpass -e ssh \
     "${sshOptions[@]}" \
     "$user@$ipAddress" \
     "mkdir -p '$remoteDirectory'"
 
-# Copy the 'helloWorld' binary built in the previous article.
+# Copy the 'helloWorld' binary to it:
 sshpass -e ssh \
     "${sshOptions[@]}" \
     "$user@$ipAddress" \
     "cat > '$remoteDirectory/helloWorld' && chmod 755 '$remoteDirectory/helloWorld'" \
     < "$HOME/src/mmiyoo/helloWorld/helloWorld"
 
-# Mark the binary as runnable, then run it on the Miyoo Mini+ device:
+# Mark the binary as runnable, then run it on the Miyoo Mini+:
 sshpass -e ssh \
     "${sshOptions[@]}" \
     "$user@$ipAddress" \
     "chmod +x '$remoteDirectory/helloWorld' && '$remoteDirectory/helloWorld'"
 
-# Remove the password from this shell session:
 unset SSHPASS
 ```
 

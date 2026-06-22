@@ -59,9 +59,6 @@ printf '\nexport GHIDRA_HOME=%q\n' "$GHIDRA_HOME" >> "$HOME/.bashrc"
 To automatically pre-accept the Ghidra user agreement, run the script below, which sets the `USER_AGREEMENT` preference to `ACCEPT` in the Ghidra preferences file:
 
 ```bash
-#!/usr/bin/env bash
-set -euo pipefail
-
 : "${GHIDRA_HOME:=$HOME/opt/ghidra_12.1.2_PUBLIC}"
 
 preferencesDirectory="${XDG_CONFIG_HOME:-$HOME/.config}/ghidra/$(basename "$GHIDRA_HOME")"

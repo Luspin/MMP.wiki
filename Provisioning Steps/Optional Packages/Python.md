@@ -11,10 +11,17 @@ sudo apt install --assume-yes \
   python3-full \
   pipx
 
-# Make pipx-installed tools available on PATH.
-# Open a new shell if PATH changes do not apply immediately.
+# Make pipx-installed tools available under PATH for the current shell and all future Bash shells:
 pipx ensurepath
+export PATH="$HOME/.local/bin:$PATH"
 hash -r
+
+# Install shell completion support for pipx:
+pipx install argcomplete --force
+
+# Register pipx command completion for new Bash shells:
+printf '%s\n' 'eval "$(register-python-argcomplete pipx)"' \
+  >> "$HOME/.bashrc"
 ```
 
 ---
