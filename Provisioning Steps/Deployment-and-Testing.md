@@ -48,4 +48,4 @@ unset SSHPASS
 > [[Hello World]]
 
 > **Next Article** ➡️  
-> [[TBD]]
+> [[Device Debugging Toolset]]
