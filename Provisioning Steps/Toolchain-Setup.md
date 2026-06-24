@@ -38,7 +38,7 @@ sudo mv "$temporaryDirectory/mmiyoo" /opt/
 # 'prebuilt' contains the ARM cross-compiler toolchain:
 sudo mv "$temporaryDirectory/prebuilt" /opt/
 
-# Make the toolchain binaries available in the current shell session and future Bash sessions:
+# Make the toolchain binaries available in the current Shell session and future Bash sessions:
 export PATH="/opt/mmiyoo/bin:$PATH"
 printf '\nexport PATH="/opt/mmiyoo/bin:$PATH"\n' >> "$HOME/.bashrc"
 

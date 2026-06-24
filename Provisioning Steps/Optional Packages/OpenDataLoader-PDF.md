@@ -4,7 +4,7 @@
 > These instructions target the latest OpenDataLoader PDF release at the time of writing: **2.4.7**.  
 > If you are reading this at a later date, please confirm the installation steps against the official documentation on the GitHub repository.
 
-Run these commands **after** installing the **Python** tooling:
+Run these commands **after** installing the **[[Python]]** tooling:
 
 ```bash
 # Update package lists, if necessary:
@@ -37,6 +37,28 @@ PYTHON
   opendataloader-pdf
 
 "$HOME/.venvs/OpenDataLoader/bin/pip" show opendataloader-pdf
+```
+
+Since AI coding agents and other non-interactive shells often do not load aliases, install a real wrapper script on `PATH`:
+
+```bash
+mkdir --parents "$HOME/bin"
+
+cat > "$HOME/bin/opendataloader-pdf" <<'EOF'
+#!/usr/bin/env bash
+set -euo pipefail
+exec "$HOME/.venvs/OpenDataLoader/bin/python" -m opendataloader_pdf "$@"
+EOF
+
+chmod +x "$HOME/bin/opendataloader-pdf"
+```
+
+Then, ensure `~/bin` is on `PATH`:
+
+```bash
+printf '\nexport PATH="$HOME/bin:$PATH"\n' >> "$HOME/.bashrc"
+source "$HOME/.bashrc"
+hash -r
 ```
 
 ---

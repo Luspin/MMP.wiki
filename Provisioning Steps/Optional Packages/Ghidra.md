@@ -44,10 +44,19 @@ wget \
 # '-d' sets the destination.
 unzip -n -d "$installRoot" "/tmp/$archiveName"
 
-# Save the install path for the current shell session and future Bash sessions:
+# Save the install path for the current Shell session and future Bash sessions
 ghidraHome="$installRoot/$directoryName"
 export GHIDRA_HOME="$ghidraHome"
+
+# Persist GHIDRA_HOME
 printf '\nexport GHIDRA_HOME=%q\n' "$GHIDRA_HOME" >> "$HOME/.bashrc"
+
+# Persist Ghidra on PATH
+printf 'export PATH="$GHIDRA_HOME:$GHIDRA_HOME/support:$PATH"\n' >> "$HOME/.bashrc"
+
+# Apply to current Shell
+source "$HOME/.bashrc"
+hash -r
 ```
 
 > [!NOTE]  
