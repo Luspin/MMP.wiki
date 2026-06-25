@@ -1,5 +1,10 @@
 The `python3` package from `apt` ships without `pip` or `venv` on modern Ubuntu installations, so they need to be explicitly installed if you plan to use Python packages or Python-based tools.
 
+> [!IMPORTANT]  
+> The [[Toolchain Setup]] article prepends `/opt/mmiyoo/bin` to `PATH`, and that directory bundles its own `python3` (a **3.9** build without `ssl` or `pip`).  
+> A bare `python3` command therefore resolves to the Toolchain's interpreter, which **cannot perform HTTPS `pip` installs**.  
+> For Python work on the Ubuntu environment, always invoke the system interpreter explicitly as `/usr/bin/python3` (and create Virtual Environments with it).
+
 ```bash
 # Update package lists, if necessary:
 sudo apt update --assume-yes
