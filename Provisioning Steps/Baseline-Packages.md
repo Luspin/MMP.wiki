@@ -27,6 +27,7 @@ baselinePackages=(
   python3          # Provides the Python 3 interpreter for scripts.
 
   # Source and File Utilities
+  7zip             # Provides the 7-Zip file archiver.
   file             # Provides file type identification.
   git              # Provides a source control client.
   patch            # Provides diff patch application.
@@ -72,6 +73,7 @@ baselineCommands=(
   m4
   perl
   python3
+  7z
   file
   git
   patch
@@ -102,6 +104,7 @@ done
   m4           /usr/bin/m4
   perl         /usr/bin/perl
   python3      /usr/bin/python3
+  7z           /usr/bin/7z
   file         /usr/bin/file
   git          /usr/bin/git
   patch        /usr/bin/patch
