@@ -35,6 +35,9 @@ baselinePackages=(
   sshpass          # Provides non-interactive SSH password authentication.
   unzip            # Provides ZIP archive extraction.
   wget             # Provides a non-interactive network downloader.
+
+  # Firmware Tools
+  u-boot-tools     # Provides the mkimage U-Boot image utility.
 )
 
 # Install the 'baselinePackages':
@@ -81,6 +84,7 @@ baselineCommands=(
   sshpass
   unzip
   wget
+  mkimage
 )
 
 for commandName in "${baselineCommands[@]}"; do
@@ -112,6 +116,7 @@ done
   sshpass      /usr/bin/sshpass
   unzip        /usr/bin/unzip
   wget         /usr/bin/wget
+  mkimage      /usr/bin/mkimage
 ```
 
 ---
